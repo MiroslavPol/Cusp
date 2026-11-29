@@ -327,8 +327,8 @@ def test_site(b, url, cs):
     # a review question offers "I don't know" before the answer and "I know this" after a right one, which puts it
     # away for a long time
     key = pg.evaluate("CUSP.debugItem().key")
-    know, dont = pg.evaluate("[CUSP.L().knowIt, CUSP.L().dontKnow]")
-    before = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == dont.lower()
+    know, dont, hint = pg.evaluate("[CUSP.L().knowIt, CUSP.L().dontKnow, CUSP.L().rvHint]")
+    before = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() in (dont.lower(), hint.lower())
     right = answer_right(pg, pg.evaluate(SOLVE_ITEM))
     after = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == know.lower()
     pg.click("#secondary"); pg.wait_for_timeout(200)
@@ -337,7 +337,7 @@ def test_site(b, url, cs):
           f"before={before} right={right} after={after} srs={pg.evaluate(f'CUSP.P.srs[{key!r}]')}")
     pg.click("#lessonClose"); pg.wait_for_timeout(200)
     # "I don't know" on a new question shows the solution, costs a life and asks it again at the end
-    key = pg.evaluate("() => { var c = CUSP.course(); return Object.keys(c.byKey).filter(function (k) { return c.byKey[k].kind === 'mc' && !CUSP.P.srs[k]; })[0]; }")
+    key = pg.evaluate("() => { var c = CUSP.course(); return Object.keys(c.byKey).filter(function (k) { return c.byKey[k].kind === 'mc' && !c.byKey[k].hint && !CUSP.P.srs[k]; })[0]; }")
     pg.evaluate(f"CUSP.startSession({{ keys: ['{key}'] }})"); pg.wait_for_timeout(200)
     dont = pg.evaluate("CUSP.L().dontKnow")
     shown = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == dont.lower()
@@ -347,6 +347,26 @@ def test_site(b, url, cs):
     check("'I don't know' shows the answer, costs a life and asks again", shown and gave and pg.evaluate("CUSP.debugItem().key") == key,
           f"shown={shown} gave={gave}")
     pg.click("#lessonClose"); pg.wait_for_timeout(200)
+
+    # a hint ("* …") is offered before the answer; a right answer after it brings the question back tomorrow
+    pg.evaluate(r"""() => { var u = CUSP.parseCourse('## U | #hu\n### L | #hl\n? mc #hq\nKolik je $1+1$?\n+ $2$\n- $3$\n* Sečtěte čísla.\n! $1+1 = 2$.', 'test');
+        window._hq = u[0].lessons[0].items[0]; CUSP.startSession({ items: [window._hq], review: true }); }""")
+    pg.wait_for_timeout(200)
+    hint, dont = pg.evaluate("[CUSP.L().rvHint, CUSP.L().dontKnow]")
+    offered = pg.inner_text("#secondary").strip().lower() == hint.lower()
+    pg.click("#secondary"); pg.wait_for_timeout(200)
+    shown = pg.locator("#lessonBody .q-hint", has_text="Sečtěte čísla").is_visible() and pg.inner_text("#secondary").strip().lower() == dont.lower()
+    right = answer_right(pg, pg.evaluate(SOLVE_ITEM))
+    r = pg.evaluate("[CUSP.P.srs['test:q:hq'], document.getElementById('lessonFoot').dataset.state, document.getElementById('secondary').hidden]")
+    check("a hint is offered first, shown under the question, and a right answer after it comes back tomorrow",
+          offered and shown and right and r[0][0] == 0 and r[1] == "good" and r[2], f"offered={offered} shown={shown} right={right} {r}")
+    check("a report includes the hint", "\n* Sečtěte čísla." in pg.evaluate("CUSP.reportItem(window._hq).text"))
+    pg.click("#primary"); pg.wait_for_timeout(300)
+    done = pg.inner_text("#lessonBody .done-screen") if pg.locator("#lessonBody .done-screen").count() else ""
+    want = pg.evaluate("CUSP.L().tHinted").upper()
+    check("the done screen lists the hinted question and counts it in the accuracy", want in done and "100%" in done, done.replace("\n", " | "))
+    pg.click("#primary"); pg.wait_for_timeout(200)
+    pg.evaluate("() => { delete CUSP.P.srs['test:q:hq']; delete CUSP.P.mistakes['test:q:hq']; CUSP.save(); }")
 
     # "?!" marks a question every student meets in the lesson's first play; the rest of the lesson is drawn at random
     r = pg.evaluate(r"""() => { var qs = []; for (var i = 0; i < 12; i++) qs.push((i < 2 ? '?! ' : '? ') + 'input #m' + i + ' | ' + i + '\nKolik je ' + i + '?');

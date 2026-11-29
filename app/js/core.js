@@ -409,6 +409,7 @@
           return;
         }
         if ((m = line.match(/^! (.*)/))) { item.explain = escMath(m[1]); return; }
+        if ((m = line.match(/^\* (.*)/))) { item.hint = escMath(m[1]); return; }
         if ((m = line.match(/^= (.*)/))) { item.show = escMath(m[1]); return; }
       }
       item.text.push(line);
@@ -640,6 +641,7 @@
   function reportItem(it, from) {
     var text = it.text && it.text.length ? it.text.join("\n").trim() : plain(it.html);
     (it.options || []).forEach(function (o) { text += "\n" + (o.ok ? "+ " : "- ") + plain(o.html); });
+    if (it.hint) text += "\n* " + plain(it.hint);
     if (it.generated) text += "\n[generator " + it.gen + "] answer: " + (it.answer || "");
     return { id: it.key || it.cardId, where: it.lesson ? it.lesson.title : "", from: from || "", text: text };
   }

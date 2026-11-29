@@ -27,6 +27,7 @@
     q.key = it.key; q.lect = it.lect; q.cid = it.cid; q.lesson = it.lesson; q.generated = true; q.gen = it.answer;
     if (q.fig) q.figA = [].concat(q.fig);
     q.html = escMath(q.html || ""); q.explain = escMath(q.explain || "");
+    q.hint = q.hint ? escMath(q.hint) : it.hint;     // the generator's own hint, or a "* …" line under "? gen"
     if (q.options) q.options.forEach(function (o) { o.html = escMath(o.html); });
     return q;
   }
@@ -94,7 +95,7 @@
       node: opts.node || null, review: !!opts.review, final: !!opts.final, queue: queue, i: 0,
       feed: !!opts.feed, onDone: opts.onDone || null, result: null,
       goal: queue.length, progress: 0, missed: {}, questions: queue.filter(function (q) { return q.key; }).length, firstTry: 0,
-      opts: opts, hearts: opts.review || opts.feed ? null : HEARTS   // daily review and the feed are practice: no lives
+      opts: opts, hintedKeys: {}, hearts: opts.review || opts.feed ? null : HEARTS   // daily review and the feed are practice: no lives
     };
     renderHearts(false);
     $("lesson").hidden = false;
@@ -150,7 +151,7 @@
 
   function renderItem() {
     var it = S.queue[S.i], c = itemCourse(it), s = C.stringsFor(c);
-    S.choice = null; S.checked = false; S.stage = 1; S.tiles = null; S.match = null; S.inputKind = null; S.spec = null; S.input = null; S.knowOffer = false;
+    S.choice = null; S.checked = false; S.stage = 1; S.tiles = null; S.match = null; S.inputKind = null; S.spec = null; S.input = null; S.knowOffer = false; S.hinted = false;
     setBar();
     foot.dataset.state = ""; fb.hidden = true; fb.innerHTML = "";
     body.innerHTML = "";
@@ -195,7 +196,8 @@
     }
     primary.textContent = s.check; primary.disabled = true;
     S.canKnow = canSkipAsKnown(it);
-    secondary.textContent = s.dontKnow;
+    S.canHint = !!it.hint && !S.final && !(S.node && S.node.checkpoint);
+    secondary.textContent = S.canHint ? s.rvHint : s.dontKnow;
     secondary.hidden = false;
     typeset(inner);
     drawFigs(inner);
@@ -513,6 +515,19 @@
     if (!it.key || S.final || (S.node && S.node.checkpoint) || S.missed[it.key]) return false;
     return !!(S.review || it.review || (S.feed && P.srs[it.key]));
   }
+  // A question may have a hint ("* …" in lessons.txt): the first tap on the secondary button shows it under the
+  // prompt and turns the button into "I don't know". A right answer after a hint counts as right (no life lost,
+  // counted in the accuracy), but spaced repetition brings the question back the next day, and the done screen
+  // counts it in a "Hints" tile instead of giving the clean-run bonus. No hints in a checkpoint or the final test.
+  function showHint() {
+    var it = S.queue[S.i], s = C.stringsFor(itemCourse(it));
+    S.hinted = true; S.hintedKeys[it.key] = true;
+    var h = el("div", "q-hint", '<span class="qh-k">' + escapeHtml(s.rvHint) + "</span>" + it.hint);
+    var prompt = body.querySelector(".q-prompt");
+    prompt.insertAdjacentElement("afterend", h);
+    typeset(h);
+    secondary.textContent = s.dontKnow;
+  }
   // "I know this" (after a right answer): the question moves to the last box of spaced repetition.
   function knowIt() {
     var it = S.queue[S.i];
@@ -594,7 +609,9 @@
     if (S.result === null) S.result = ok;
 
     if (ok) {
-      if (!S.missed[it.key]) { S.firstTry++; delete P.mistakes[it.key]; srsRecord(it.key, true); }
+      if (S.missed[it.key]) { /* asked again after a mistake: already recorded */ }
+      else if (S.hinted) { S.firstTry++; srsRecord(it.key, false); }    // right with a hint: counted, but back tomorrow
+      else { S.firstTry++; delete P.mistakes[it.key]; srsRecord(it.key, true); }
       S.progress++;
     } else {
       if (!S.missed[it.key]) srsRecord(it.key, false);
@@ -617,7 +634,7 @@
     typeset(fb);
     drawFigs(fb);
     primary.textContent = s.cont; primary.disabled = false;
-    S.knowOffer = ok && S.canKnow;
+    S.knowOffer = ok && S.canKnow && !S.hinted;
     if (S.knowOffer) { secondary.textContent = s.knowIt; secondary.hidden = false; }
     primary.focus({ preventScroll: true });
   }
@@ -648,7 +665,8 @@
 
   function finish() {
     var s = L();
-    var perfect = Object.keys(S.missed).length === 0;
+    var nMissed = Object.keys(S.missed).length, nHinted = Object.keys(S.hintedKeys).length;
+    var perfect = !nMissed && !nHinted;
     var xp = S.review ? Math.max(5, 2 * S.questions) : S.final ? 50 : (S.node.checkpoint ? 20 : 10);
     if (perfect && !S.review) xp += 5;
     P.xp += xp;
@@ -663,11 +681,13 @@
     var inner = el("div", "lesson-inner done-screen");
     inner.appendChild(el("div", "done-mark" + (S.final ? " sing-mark" : ""), S.final ? "∞" : "∎"));
     inner.appendChild(el("h2", "q-title", S.review ? s.reviewDone : S.final ? s.singDoneTitle : S.node.checkpoint ? s.unitDone : s.lessonDone));
-    inner.appendChild(el("p", "in-hint", perfect ? s.clean : s.saved));
+    if (perfect) inner.appendChild(el("p", "in-hint", s.clean));
     inner.appendChild(el("div", "tiles",
       '<div class="tile"><div class="k">' + s.xp + '</div><div class="v">+' + xp + "</div></div>" +
       '<div class="tile"><div class="k">' + s.acc + '</div><div class="v">' + acc + "%</div></div>" +
-      '<div class="tile"><div class="k">' + s.streak + '</div><div class="v">' + liveStreak() + "</div></div>"));
+      '<div class="tile"><div class="k">' + s.streak + '</div><div class="v">' + liveStreak() + "</div></div>" +
+      (nMissed ? '<div class="tile"><div class="k">' + s.tMistakes + '</div><div class="v">' + nMissed + "</div></div>" : "") +
+      (nHinted ? '<div class="tile"><div class="k">' + s.tHinted + '</div><div class="v">' + nHinted + "</div></div>" : "")));
     if (C.backupDue()) inner.appendChild(backupNudge(s));
     body.appendChild(inner);
     foot.dataset.state = ""; fb.hidden = true; secondary.hidden = true;
@@ -723,7 +743,7 @@
   secondary.addEventListener("click", function () {
     if (!S || S.finished || S.restart) return;
     if (S.checked) { if (S.knowOffer) knowIt(); return; }
-    check(true);
+    if (S.canHint && !S.hinted) showHint(); else check(true);
   });
 
   C.startSession = startSession;

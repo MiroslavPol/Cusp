@@ -6,7 +6,7 @@
     python tools/playthrough.py --width 360        # a narrower phone
 
 Every learn card and question is shown, every question answered twice: right (it must be judged
-right) and wrong (it must be judged wrong). At each step the page is checked for text or formulas
+right, after opening its hint if it has one) and wrong (it must be judged wrong). At each step the page is checked for text or formulas
 that stick out past the screen or are cut off, TeX errors, TeX source that wasn't typeset, and
 "undefined"/"NaN". Each problem is printed with its place (course / lesson / id) and a screenshot
 is saved in playthrough/ (git ignores it). It takes about 25 minutes for all courses.
@@ -121,6 +121,9 @@ def main():
                     if not wrong: report("shown", pg.evaluate(SCAN))
                     if it["kind"] == "learn":
                         pg.click("#primary"); pg.wait_for_timeout(40); continue
+                    if not wrong and pg.evaluate("!!CUSP.debugItem().hint"):        # open the hint: it must fit too
+                        pg.click("#secondary"); pg.wait_for_timeout(60)
+                        report("hint", pg.evaluate(SCAN) if pg.locator("#lessonBody .q-hint").count() else ["the hint isn't shown"])
                     answer(pg, it, wrong); pg.wait_for_timeout(40)
                     if pg.is_disabled("#primary"):
                         report("answer", ["the answer can't be submitted"]); pg.click("#lessonClose"); break
