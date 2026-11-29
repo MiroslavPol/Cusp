@@ -1,0 +1,59 @@
+=== tip |  | Welcome to Nonlinear Dynamics | \dot{\mathbf x} = \mathbf f(\mathbf x) | pin
+This course follows the classic path through nonlinear dynamics: flows on the line and the circle, the phase plane, limit cycles, bifurcation theory, one-dimensional maps, the Lorenz equations, fractals and strange attractors, and finally homoclinic chaos and bifurcations of codimension two. Bonus lessons go deeper and never block the path.
+
+Every lesson starts with short theory cards and then asks seven questions. If you get stuck, tap <b>Hint</b> before giving up.
+
+=== tip |  | How to sketch a phase portrait | f(x^*, y^*) = g(x^*, y^*) = 0
+<ol><li>Draw the nullclines $\dot x = 0$ and $\dot y = 0$ and mark the equilibria where they cross.</li><li>Classify each equilibrium from the Jacobian ($\tau$, $\Delta$).</li><li>Draw the stable and unstable manifolds of the saddles.</li><li>Fill in arrows region by region from the signs of $\dot x$ and $\dot y$.</li><li>Look for closed orbits: conserved quantities, symmetries, trapping regions.</li></ol>
+
+=== hist |  | Poincaré's prize memoir | W^s\cap W^u
+In 1889 Henri Poincaré won King Oscar II's prize for a memoir on the three-body problem. While it was being printed, Edvard Phragmén found a gap. Correcting it, Poincaré discovered that the stable and unstable manifolds of a periodic orbit can intersect transversally, producing a tangle "so complex that I will not even attempt to draw it".
+
+The printed copies were recalled and destroyed at Poincaré's expense, which exceeded the prize money. The corrected memoir (1890) contains the first description of deterministic chaos.
+
+=== hist |  | The butterfly effect | \sigma = 10,\ b = \tfrac83,\ r = 28
+In 1961 Edward Lorenz restarted a weather simulation from numbers he had typed in from a printout, rounded to three decimals. Coming back after a coffee, he found that the new run had diverged completely from the old one.
+
+His 1963 paper <i>Deterministic Nonperiodic Flow</i> reduced the model to three equations and showed that bounded, aperiodic solutions are sensitive to tiny changes. A later talk was titled <i>Does the flap of a butterfly's wings in Brazil set off a tornado in Texas?</i>
+
+=== hist |  | A pocket calculator and a universal constant | \delta = 4.669201\dots
+In 1975 Mitchell Feigenbaum, at Los Alamos, computed the period-doubling points of the logistic map on an HP-65 calculator. Because the calculator was slow, he tried to guess where the next doubling would be, and noticed that the gaps shrank by a constant factor of about $4.669$.
+
+The same number appeared for the sine map. Feigenbaum explained it with renormalization, and experiments in fluids, circuits and lasers confirmed the cascade.
+
+=== hist |  | Simple models with complicated dynamics | x_{n+1} = rx_n(1 - x_n)
+Robert May's 1976 review in <i>Nature</i> showed biologists that the logistic map, a model of insect populations, can behave chaotically. He urged that such maps be taught early: "not only in research, but also in the everyday world of politics and economics, we would all be better off if more people realised that simple nonlinear systems do not necessarily possess simple dynamical properties."
+
+=== hist |  | The horseshoe on the beach | \sigma(\dots s_{-1}.s_0s_1\dots)
+Stephen Smale has said that he discovered the horseshoe in 1960 on the beach of Leme in Rio de Janeiro, after a letter from Norman Levinson pointed out that the forced van der Pol oscillator has infinitely many periodic orbits. Smale had conjectured that typical systems have only finitely many. The horseshoe showed why he was wrong, and it became the basic model of chaos.
+
+=== cex |  | Linearization can lie | \dot r = ar^3
+The system $\dot x = -y + ax(x^2+y^2)$, $\dot y = x + ay(x^2+y^2)$ has a linear center at the origin for every $a$. In polar coordinates it is $\dot r = ar^3$, $\dot\theta = 1$: a stable spiral for $a<0$ and an unstable one for $a>0$.
+
+Hartman–Grobman applies only to hyperbolic equilibria. For centers, use symmetry (reversibility), a conserved quantity or a Lyapunov function.
+
+=== cex |  | Continuity is not enough for uniqueness | \dot x = x^{1/3}
+The problem $\dot x = x^{1/3}$, $x(0) = 0$ is solved by $x\equiv0$ and by $x = \left(\frac{2t}3\right)^{3/2}$, and by every solution that waits at zero for a while and then takes off. The right-hand side is continuous, but not Lipschitz at $0$.
+
+=== app |  | Fireflies and the Millennium Bridge | \dot\theta_i = \omega_i + K\sin(\theta_j - \theta_i)
+In parts of Southeast Asia thousands of fireflies gather in trees and flash in unison. Each one nudges its rhythm towards the flashes it sees: a coupled-oscillator system that locks when the coupling beats the spread of natural frequencies.
+
+The same mathematics explains why London's Millennium Bridge started to sway on its opening day in 2000: pedestrians fell into step with the small sideways motion of the deck, amplifying it. The effect switched on once the crowd exceeded a critical size, as the Kuramoto model predicts.
+
+=== app |  | Why the heart is a limit cycle | \ddot x + \mu(x^2 - 1)\dot x + x = 0
+Balthasar van der Pol and Jan van der Mark built an electrical model of the heart in 1928 from relaxation oscillators. A stable limit cycle is what a heartbeat needs: after a disturbance, the rhythm returns to the same amplitude and period, whatever the disturbance was.
+
+=== thm |  | No chaos in the plane | \omega(x)\ \text{is a closed orbit}
+<b>Poincaré–Bendixson.</b> A trajectory of a planar flow that stays in a closed bounded region without equilibria approaches a closed orbit.
+
+So a bounded planar trajectory ends at an equilibrium, a closed orbit, or a chain of equilibria joined by trajectories. Chaos needs three dimensions.
+
+=== exam |  | Find the limit cycle | \dot r = r(1 - r^2)
+Show that $\dot x = x - y - x(x^2+y^2)$, $\dot y = x + y - y(x^2+y^2)$ has a stable limit cycle, and find its period.
+--- solution
+In polar coordinates $r\dot r = x\dot x + y\dot y = r^2 - r^4$ and $r^2\dot\theta = x\dot y - y\dot x = r^2$, so $\dot r = r(1 - r^2)$, $\dot\theta = 1$. The radial flow has an unstable equilibrium at $r = 0$ and a stable one at $r = 1$, so the circle $r = 1$ is a stable limit cycle. Its period is $2\pi$.
+
+=== exam |  | A saddle-node bifurcation | \dot x = r - x - e^{-x}
+Find the bifurcation point of $\dot x = r - x - e^{-x}$ and sketch the bifurcation diagram.
+--- solution
+The equilibria satisfy $r - x = e^{-x}$. At the bifurcation the line is tangent to the curve: $-1 = -e^{-x}$ gives $x^* = 0$ and $r_c = 1$. For $r>1$ there are two equilibria (the left one unstable, the right one stable), and for $r<1$ none.

@@ -1,0 +1,26 @@
+{
+  "title": "Nonlinear Dynamics, Bifurcations and Chaos",
+  "short": "NDC",
+  "handle": "dynamics.chaos",
+  "lang": "en",
+  "order": 30,
+  "draft": true,
+  "blurb": "From flows on the line through the phase plane, limit cycles and bifurcation theory to strange attractors, fractals and homoclinic chaos. Bonus lessons go deeper and never block the path.",
+  "sources": [
+    {
+      "cite": "STROGATZ, Steven H. *Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering*. 2nd ed. Boulder: Westview Press, 2015. ISBN 978-0-8133-4910-7."
+    },
+    {
+      "cite": "KUZNETSOV, Yuri A. *Elements of Applied Bifurcation Theory*. 2nd ed. New York: Springer, 1998. Applied Mathematical Sciences, vol. 112. ISBN 0-387-98382-1."
+    },
+    {
+      "cite": "WIGGINS, Stephen. *Introduction to Applied Nonlinear Dynamical Systems and Chaos*. 2nd ed. New York: Springer, 2003. Texts in Applied Mathematics, vol. 2. ISBN 0-387-00177-8."
+    },
+    {
+      "cite": "CHICONE, Carmen. *Ordinary Differential Equations with Applications*. 2nd ed. New York: Springer, 2006. Texts in Applied Mathematics, vol. 34. ISBN 978-0-387-30769-5."
+    },
+    {
+      "cite": "LYNCH, Stephen. *Dynamical Systems with Applications using Python*. Cham: Birkhäuser, 2018. ISBN 978-3-319-78144-0."
+    }
+  ]
+}

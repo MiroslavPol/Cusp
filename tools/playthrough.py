@@ -58,9 +58,6 @@ def answer(pg, it, wrong):
     k = it["kind"]
     if k in ("mc", "multi", "tf"):
         bs = pg.locator("#lessonBody .options .opt")
-        if k == "tf" and not wrong:
-            ok = pg.evaluate("() => CUSP.L()[CUSP.debugItem().answer === 'true' ? 'tTrue' : 'tFalse']")
-            pg.locator("#lessonBody .options .opt", has_text=ok).first.click(); return
         idx = [i for i in range(bs.count()) if pg.evaluate("(b) => !!b._opt.ok", bs.nth(i).element_handle()) != wrong]
         for i in (idx[:1] if wrong or k != "multi" else idx): bs.nth(i).click()
     elif k in ("order", "build"):
