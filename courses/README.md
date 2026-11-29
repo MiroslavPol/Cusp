@@ -86,6 +86,7 @@ Prompt text with $TeX$
 + correct option
 - wrong option
 ! Explanation shown after answering
+* Hint, offered before answering        optional, one line (see below)
 @ x=0..4; f=sqrt(x); tan=sqrt(x),1    figure shown in the explanation (after answering)
 
 ? multi                               several correct options (+ lines)
@@ -142,6 +143,17 @@ line as `$$…$$`; an explanation (`!`) may contain one. Long answer options are
 
 **Notation** (the Czech courses): points `$[1, 2]$`, intervals `$(0, 1)$`, `$[0, 1]$`, decimals with a
 comma, `$0{,}5$` in TeX (also in feed posts). An explanation ends with the result, not one step before it.
+
+**Hints** (`* …`, optional, one line per question). A question with a hint shows "Nápověda" instead of
+"Nevím" before it is answered; tapping it shows the hint under the question, and the button turns
+into "Nevím". A hint points the way without giving the answer: the first step, the rule or substitution
+to use, what to look at ("Přepište $x^x$ přes exponenciálu."). It must not contain the result or rule
+out options one by one. A right answer after a hint counts as right, but the question comes back in
+the next day's review, and the end of the lesson counts it under *Nápověda* instead of giving the bonus
+for a run without mistakes. Checkpoints and the final test show no hints.
+Give hints where students get stuck on how to start, mainly computations and proofs; a definition
+question rarely needs one. A generator may set `hint` on the question it returns, or the `* …`
+line goes under `? gen`.
 
 Learn cards are the *theory* of the feed and questions are its *exercises*, so a course with
 good learn cards also gets a good feed.

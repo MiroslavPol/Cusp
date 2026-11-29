@@ -159,6 +159,9 @@ def check_course(d, probs):
             # the same rules as the app's reader (app/js/core.js parseCourse)
             if line.startswith("+ "): q["plus"] += 1; q["lines"].append(("+", line[2:], at))
             elif line.startswith("- "): q["minus"] += 1; q["lines"].append(("-", line[2:], at))
+            elif line.startswith("* "):
+                if q.get("hint"): probs.add(at, 'a question has one hint ("* ..."); join them into one line')
+                q["hint"] = True
             elif line.strip() and not re.match(r"^(@@?|!|=) ", line): q["text"] = True
     end_question()
     if missing:
