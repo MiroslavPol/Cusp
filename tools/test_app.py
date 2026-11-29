@@ -146,37 +146,42 @@ def solve_lesson(pg):
             pg.click("#primary"); pg.wait_for_timeout(150); return step
         it = pg.evaluate(SOLVE_ITEM)
         if not it: return -1
-        k = it["kind"]
-        if k == "learn":
+        if it["kind"] == "learn":
             pg.click("#primary"); pg.wait_for_timeout(50); continue
-        if k in ("mc", "multi"):
-            bs = pg.locator("#lessonBody .options .opt")
-            for i in range(bs.count()):
-                if pg.evaluate("(b) => b._opt.ok", bs.nth(i).element_handle()): bs.nth(i).click()
-        elif k == "tf":
-            ok = pg.evaluate("() => CUSP.L()[CUSP.debugItem().answer === 'true' ? 'tTrue' : 'tFalse']")
-            pg.locator("#lessonBody .options .opt", has_text=ok).first.click()
-        elif k in ("order", "build"):
-            for o in [o for o in it["opts"] if o["ok"]]:
-                tiles = pg.locator("#lessonBody .tiles-bank .tile:not(.used)")
-                for i in range(tiles.count()):
-                    if pg.evaluate("(b) => b._opt.html", tiles.nth(i).element_handle()) == o["h"]:
-                        tiles.nth(i).click(); break
-        elif k == "match":
-            pg.evaluate(MATCH, False)
-        else:
-            pg.fill("#lessonBody input.answer-in", it["answer"].split(";")[0].strip() if k == "input" else it["answer"])
-        pg.wait_for_timeout(40)
-        pg.click("#primary"); pg.wait_for_timeout(60)
-        if pg.locator("#lessonBody .q-label.counter").count() and pg.locator("#fb").is_hidden():
-            bs = pg.locator("#lessonBody .options").last.locator(".opt")
-            for i in range(bs.count()):
-                if pg.evaluate("(b) => b._opt.ok", bs.nth(i).element_handle()): bs.nth(i).click(); break
-            pg.click("#primary"); pg.wait_for_timeout(60)
-        if pg.locator("#fb .muted").count():
+        if not answer_right(pg, it):
             return -2                                     # a "correct" answer was judged wrong
         pg.click("#primary"); pg.wait_for_timeout(60)
     return -3
+
+
+def answer_right(pg, it):
+    """Answer the current question correctly and check it; return whether it was judged right."""
+    k = it["kind"]
+    if k in ("mc", "multi"):
+        bs = pg.locator("#lessonBody .options .opt")
+        for i in range(bs.count()):
+            if pg.evaluate("(b) => b._opt.ok", bs.nth(i).element_handle()): bs.nth(i).click()
+    elif k == "tf":
+        ok = pg.evaluate("() => CUSP.L()[CUSP.debugItem().answer === 'true' ? 'tTrue' : 'tFalse']")
+        pg.locator("#lessonBody .options .opt", has_text=ok).first.click()
+    elif k in ("order", "build"):
+        for o in [o for o in it["opts"] if o["ok"]]:
+            tiles = pg.locator("#lessonBody .tiles-bank .tile:not(.used)")
+            for i in range(tiles.count()):
+                if pg.evaluate("(b) => b._opt.html", tiles.nth(i).element_handle()) == o["h"]:
+                    tiles.nth(i).click(); break
+    elif k == "match":
+        pg.evaluate(MATCH, False)
+    else:
+        pg.fill("#lessonBody input.answer-in", it["answer"].split(";")[0].strip() if k == "input" else it["answer"])
+    pg.wait_for_timeout(40)
+    pg.click("#primary"); pg.wait_for_timeout(60)
+    if pg.locator("#lessonBody .q-label.counter").count() and pg.locator("#fb").is_hidden():
+        bs = pg.locator("#lessonBody .options").last.locator(".opt")
+        for i in range(bs.count()):
+            if pg.evaluate("(b) => b._opt.ok", bs.nth(i).element_handle()): bs.nth(i).click(); break
+        pg.click("#primary"); pg.wait_for_timeout(60)
+    return pg.locator("#fb .muted").count() == 0
 
 
 def fail_lesson(pg):
@@ -319,13 +324,17 @@ def test_site(b, url, cs):
     pg.evaluate("() => { Object.keys(CUSP.P.srs).forEach(function (k) { CUSP.P.srs[k][1] = 0; }); CUSP.startSession({ review: true }); }")
     pg.wait_for_timeout(200)
     check("the daily review has no lives", pg.evaluate("!!CUSP.debugItem()") and pg.locator("#lessonHearts").is_hidden())
-    # "I know this" on a review question puts it away for a long time, without an answer
+    # a review question offers "I don't know" before the answer and "I know this" after a right one, which puts it
+    # away for a long time
     key = pg.evaluate("CUSP.debugItem().key")
-    know = pg.evaluate("CUSP.L().knowIt")
-    shown = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == know.lower()
+    know, dont = pg.evaluate("[CUSP.L().knowIt, CUSP.L().dontKnow]")
+    before = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == dont.lower()
+    right = answer_right(pg, pg.evaluate(SOLVE_ITEM))
+    after = pg.is_visible("#secondary") and pg.inner_text("#secondary").strip().lower() == know.lower()
     pg.click("#secondary"); pg.wait_for_timeout(200)
-    check("'I know this' on a review question moves it to the last box", shown and pg.evaluate(f"CUSP.P.srs['{key}'][0]") == 5,
-          f"shown={shown} srs={pg.evaluate(f'CUSP.P.srs[{key!r}]')}")
+    check("'I know this' comes after a right answer to a review question and moves it to the last box",
+          before and right and after and pg.evaluate(f"CUSP.P.srs['{key}'][0]") == 5,
+          f"before={before} right={right} after={after} srs={pg.evaluate(f'CUSP.P.srs[{key!r}]')}")
     pg.click("#lessonClose"); pg.wait_for_timeout(200)
     # "I don't know" on a new question shows the solution, costs a life and asks it again at the end
     key = pg.evaluate("() => { var c = CUSP.course(); return Object.keys(c.byKey).filter(function (k) { return c.byKey[k].kind === 'mc' && !CUSP.P.srs[k]; })[0]; }")

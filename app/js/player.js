@@ -150,7 +150,7 @@
 
   function renderItem() {
     var it = S.queue[S.i], c = itemCourse(it), s = C.stringsFor(c);
-    S.choice = null; S.checked = false; S.stage = 1; S.tiles = null; S.match = null; S.inputKind = null; S.spec = null; S.input = null;
+    S.choice = null; S.checked = false; S.stage = 1; S.tiles = null; S.match = null; S.inputKind = null; S.spec = null; S.input = null; S.knowOffer = false;
     setBar();
     foot.dataset.state = ""; fb.hidden = true; fb.innerHTML = "";
     body.innerHTML = "";
@@ -194,8 +194,8 @@
       buildInput(inner, it, s);
     }
     primary.textContent = s.check; primary.disabled = true;
-    S.knowMode = canSkipAsKnown(it);
-    secondary.textContent = S.knowMode ? s.knowIt : s.dontKnow;
+    S.canKnow = canSkipAsKnown(it);
+    secondary.textContent = s.dontKnow;
     secondary.hidden = false;
     typeset(inner);
     drawFigs(inner);
@@ -505,20 +505,19 @@
     setTimeout(function () { try { q.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) { /* ignore */ } }, 30);
   }
 
-  // A question the student already knows from before (a review question, or one met before in the feed) can be
-  // put away for a long time with "I know this"; any other one can be given up with "I don't know". Not in a
-  // checkpoint or the final test, which are there to show what the student knows.
+  // Every question can be given up with "I don't know". A question the student already knows from before (a review
+  // question, or one met before in the feed) and has just answered right can then be put away for a long time with
+  // "I know this", next to "Continue". Not in a checkpoint or the final test, which are there to show what the
+  // student knows.
   function canSkipAsKnown(it) {
     if (!it.key || S.final || (S.node && S.node.checkpoint) || S.missed[it.key]) return false;
     return !!(S.review || it.review || (S.feed && P.srs[it.key]));
   }
-  // "I know this": no answer, no feedback; the question moves to the last box of spaced repetition.
+  // "I know this" (after a right answer): the question moves to the last box of spaced repetition.
   function knowIt() {
     var it = S.queue[S.i];
     P.srs[it.key] = [5, C.dayNum() + 35];
     delete P.mistakes[it.key];
-    S.questions--;            // not counted in the accuracy
-    S.progress++;
     save();
     next();
   }
@@ -618,6 +617,8 @@
     typeset(fb);
     drawFigs(fb);
     primary.textContent = s.cont; primary.disabled = false;
+    S.knowOffer = ok && S.canKnow;
+    if (S.knowOffer) { secondary.textContent = s.knowIt; secondary.hidden = false; }
     primary.focus({ preventScroll: true });
   }
   // The course's own answer can't be used (a typo in lessons.txt, a generator's bad output): not the student's
@@ -720,8 +721,9 @@
     if (it.kind !== "learn" && !S.checked) check(); else next();
   });
   secondary.addEventListener("click", function () {
-    if (!S || S.finished || S.restart || S.checked) return;
-    if (S.knowMode) knowIt(); else check(true);
+    if (!S || S.finished || S.restart) return;
+    if (S.checked) { if (S.knowOffer) knowIt(); return; }
+    check(true);
   });
 
   C.startSession = startSession;
