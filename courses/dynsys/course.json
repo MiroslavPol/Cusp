@@ -4,7 +4,6 @@
   "handle": "dynamics.chaos",
   "lang": "en",
   "order": 30,
-  "draft": true,
   "blurb": "From flows on the line through the phase plane, limit cycles and bifurcation theory to strange attractors, fractals and homoclinic chaos. Bonus lessons go deeper and never block the path.",
   "sources": [
     {
