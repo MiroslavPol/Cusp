@@ -41,6 +41,24 @@
   function slug(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48); }
   function figs(list) { return (list || []).map(function (sp) { return window.CUSP_FIG ? window.CUSP_FIG.html(sp) : ""; }).join(""); }
   function drawFigs(node) { if (window.CUSP_FIG) window.CUSP_FIG.renderAll(node); }
+  // ```python … ``` blocks of an item: a closed box under its figures, with a copy button
+  var LANGS = { python: "Python", py: "Python", js: "JavaScript", javascript: "JavaScript", matlab: "MATLAB", r: "R", julia: "Julia", sage: "Sage" };
+  function codeBox(list, s) {
+    return (list || []).map(function (b) {
+      var name = LANGS[b.lang.toLowerCase()] || b.lang;
+      return '<details class="code-box"><summary>' + escapeHtml(s.code + (name ? " · " + name : "")) + "</summary>" +
+        '<button type="button" class="code-copy" data-done="' + escapeHtml(s.copied) + '">' + escapeHtml(s.copy) + "</button>" +
+        "<pre><code>" + escapeHtml(b.text) + "</code></pre></details>";
+    }).join("");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".code-copy");
+    if (!b) return;
+    var text = b.parentNode.querySelector("code").textContent, label = b.textContent;
+    function done() { b.textContent = b.dataset.done; setTimeout(function () { b.textContent = label; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () {});
+    else { var r = document.createRange(); r.selectNodeContents(b.parentNode.querySelector("code")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+  });
 
   // ---- math: KaTeX → MathML, then small fixes for how browsers draw MathML
   var MACROS = { "\\lowint": "\\underline{\\int}", "\\upint": "\\overline{\\int}" };
@@ -375,9 +393,15 @@
     return { title: rest[0], lect: rest[1] || "", flags: rest.slice(2), id: id };
   }
   function parseCourse(text, cid) {
-    var units = [], unit = null, lesson = null, item = null;
+    var units = [], unit = null, lesson = null, item = null, fence = null;
     text.split("\n").forEach(function (raw) {
       var line = raw.replace(/\s+$/, ""), m, h;
+      if (fence) {                                // inside ``` … ```: lines are code, taken as they are
+        if (/^```\s*$/.test(line)) { fence.text = fence.text.replace(/\n+$/, ""); fence = null; }
+        else fence.text += (fence.text ? "\n" : "") + line;
+        return;
+      }
+      if ((m = line.match(/^```\s*([\w+-]*)$/)) && item) { fence = { lang: m[1], text: "" }; (item.code = item.code || []).push(fence); return; }
       if ((m = line.match(/^## (.*)/))) {
         h = head(m[1]);
         unit = { title: h.title, lect: h.lect, soon: h.flags.indexOf("soon") >= 0, sid: h.id, lessons: [] }; units.push(unit); item = null; return;
@@ -660,7 +684,7 @@
   var exports = {
     STR: STR, P: P, COURSES: COURSES, DAILY_Q: 10, FINAL_Q: 12,
     $: $, el: el, escapeHtml: escapeHtml, escMath: escMath, paras: paras, shuffle: shuffle, fmt: fmt, slug: slug,
-    figs: figs, drawFigs: drawFigs, typeset: typeset, toast: toast, on: on, emit: emit,
+    figs: figs, drawFigs: drawFigs, codeBox: codeBox, typeset: typeset, toast: toast, on: on, emit: emit,
     courseById: courseById, load: load, loadAll: loadAll, finalId: finalId, newId: newId, parseCourse: parseCourse,
     save: save, isAdmin: isAdmin, setAdmin: setAdmin, visibleCourses: visibleCourses, courses: visibleCourses,
     course: course, setCourse: setCourse, L: L, strings: L, stringsFor: stringsFor, lang: lang, setLang: setLang,

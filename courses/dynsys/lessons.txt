@@ -20,6 +20,44 @@ Linear systems can be solved completely, because a sum of solutions is again a s
 > Time series and phase portraits
 The same motion can be drawn in two ways. A <b>time series</b> plots one variable against time, $x(t)$. A <b>phase portrait</b> drops time and plots the variables against each other, $(x, \dot x)$. For the oscillator $\ddot x + x = 0$ the time series are cosine waves of different amplitudes, and the phase portrait is a family of circles: each circle is one whole motion, and the arrow shows its direction. Phase portraits show all motions at once, which is why this course uses them everywhere.
 @@ x=-2.56..2.56; y=-1.6..1.6; aspect=equal; poly=0.5,0.008,0.477,-0.149,0.406,-0.292,0.294,-0.405,0.151,-0.477,-0.006,-0.5,-0.163,-0.473,-0.304,-0.397,-0.413,-0.282,-0.481,-0.137,-0.5,0.021,-0.468,0.177,-0.388,0.315,-0.269,0.421,-0.123,0.485,0.035,0.499,0.19,0.462,0.326,0.379,0.429,0.257,0.488,0.109,0.498,-0.05,0.457,-0.204,0.369,-0.337,0.244,-0.436,0.095,-0.491,-0.064,-0.496,-0.217,-0.45,-0.348,-0.359,-0.443,-0.232,-0.493,-0.08,-0.494,0.079,-0.444,0.23,-0.349,0.358,-0.219,0.45,-0.066,0.496,0.093,0.491,0.243,0.437,0.368,0.338,0.456,0.205,0.497,0.052,0.5,-0.008; vec=-0.297,-0.44,-0.403,-0.296,ink; poly=1,0.017,0.954,-0.299,0.812,-0.584,0.587,-0.809,0.303,-0.953,-0.012,-1,-0.326,-0.945,-0.607,-0.795,-0.826,-0.563,-0.961,-0.275,-0.999,0.042,-0.935,0.354,-0.777,0.63,-0.539,0.842,-0.247,0.969,0.071,0.997,0.381,0.925,0.652,0.758,0.858,0.514,0.976,0.218,0.995,-0.1,0.913,-0.408,0.738,-0.674,0.489,-0.872,0.19,-0.982,-0.129,-0.992,-0.434,-0.901,-0.696,-0.718,-0.886,-0.463,-0.987,-0.161,-0.987,0.158,-0.888,0.46,-0.698,0.716,-0.437,0.899,-0.132,0.991,0.187,0.982,0.486,0.874,0.736,0.677,0.912,0.411,0.995,0.103,1,-0.017; vec=-0.7,-0.736,-0.806,-0.592,ink; poly=1.5,0.025,1.43,-0.448,1.22,-0.875,0.881,-1.21,0.454,-1.43,-0.019,-1.5,-0.489,-1.42,-0.911,-1.19,-1.24,-0.845,-1.44,-0.412,-1.5,0.062,-1.4,0.531,-1.16,0.945,-0.808,1.26,-0.37,1.45,0.106,1.5,0.571,1.39,0.979,1.14,1.29,0.771,1.46,0.327,1.49,-0.15,1.37,-0.612,1.11,-1.01,0.733,-1.31,0.284,-1.47,-0.193,-1.49,-0.651,-1.35,-1.04,-1.08,-1.33,-0.695,-1.48,-0.241,-1.48,0.237,-1.33,0.691,-1.05,1.07,-0.656,1.35,-0.198,1.49,0.28,1.47,0.729,1.31,1.1,1.01,1.37,0.616,1.49,0.155,1.5,-0.025; vec=-1.1,-1.03,-1.21,-0.888,ink; pt=0,0
+> Simulating a system
+To simulate $\ddot x + 0.3\,\dot x + x = 0$ on a computer, write it as the first-order system $\dot x = y$, $\dot y = -x - 0.3\,y$ and hand it to a numerical solver. One computation gives both pictures: the <b>time series</b> $x(t)$ is an oscillation whose amplitude decays, and the <b>phase portrait</b> shows the same motion as a spiral into the origin. The dot is the initial state $(2, 0)$.
+
+Run the code yourself and change the damping $0.3$ to $0$ or to $-0.1$: the spiral becomes a closed curve, or it unwinds.
+@@ x=0..20; y=-2.2..2.2; poly=0,2,0.16,1.975,0.34,1.889,0.52,1.749,0.72,1.537,1.08,1.046,1.92,-0.267,2.34,-0.795,2.54,-0.982,2.72,-1.108,2.9,-1.193,3.1,-1.238,3.26,-1.238,3.42,-1.206,3.58,-1.146,3.76,-1.048,4.16,-0.739,5,0.077,5.4,0.412,5.62,0.557,5.84,0.666,6.06,0.737,6.26,0.767,6.42,0.769,6.58,0.752,6.76,0.711,6.94,0.65,7.32,0.468,8.18,-0.049,8.58,-0.257,9,-0.409,9.22,-0.455,9.42,-0.476,9.76,-0.467,10.12,-0.403,10.52,-0.283,11.34,0.024,11.72,0.149,12.14,0.247,12.54,0.293,12.9,0.292,13.28,0.253,13.68,0.18,14.92,-0.096,15.34,-0.156,15.74,-0.182,16.12,-0.18,16.52,-0.151,17.94,0.042,18.56,0.099,19.24,0.113,20,0.072,def
+@@ x=-2.5..2.5; y=-1.6..1.6; aspect=equal; poly=2,0,1.994,-0.158,1.975,-0.311,1.944,-0.459,1.889,-0.634,1.833,-0.766,1.767,-0.89,1.691,-1.006,1.584,-1.138,1.489,-1.232,1.36,-1.336,1.25,-1.408,1.106,-1.482,0.985,-1.53,0.83,-1.574,0.703,-1.597,0.543,-1.611,0.285,-1.6,0.158,-1.58,0.002,-1.541,-0.12,-1.5,-0.267,-1.436,-0.379,-1.376,-0.513,-1.292,-0.613,-1.216,-0.73,-1.114,-0.836,-1.004,-0.931,-0.887,-0.998,-0.79,-1.07,-0.665,-1.13,-0.536,-1.178,-0.407,-1.206,-0.303,-1.23,-0.174,-1.24,-0.072,-1.241,0.052,-1.233,0.149,-1.212,0.265,-1.187,0.354,-1.146,0.458,-1.048,0.627,-0.982,0.708,-0.907,0.78,-0.826,0.843,-0.739,0.895,-0.647,0.937,-0.552,0.968,-0.394,0.997,-0.214,0.997,-0.057,0.972,0.114,0.915,0.271,0.833,0.412,0.729,0.533,0.607,0.64,0.458,0.703,0.331,0.745,0.202,0.767,0.074,0.769,-0.05,0.752,-0.166,0.711,-0.286,0.658,-0.38,0.581,-0.468,0.501,-0.531,0.4,-0.582,0.305,-0.61,0.194,-0.621,0.082,-0.613,-0.026,-0.585,-0.127,-0.541,-0.22,-0.482,-0.3,-0.411,-0.374,-0.321,-0.428,-0.224,-0.463,-0.124,-0.478,-0.025,-0.472,0.078,-0.448,0.163,-0.403,0.243,-0.354,0.297,-0.297,0.338,-0.233,0.367,-0.165,0.383,-0.096,0.385,-0.02,0.374,0.053,0.349,0.119,0.312,0.177,0.265,0.228,0.204,0.266,0.138,0.289,0.07,0.297,0.003,0.29,-0.065,0.266,-0.125,0.227,-0.178,0.171,-0.217,0.102,-0.238,0.031,-0.236,-0.037,-0.214,-0.1,-0.173,-0.149,-0.116,-0.179,-0.047,-0.183,0.02,-0.162,0.084,-0.116,0.129,-0.054,0.148,0.013,0.138,0.075,0.096,0.11,0.034,0.115,-0.002,0.109,-0.034,0.095,-0.06,0.072,-0.08,ex; pt=2,0
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+def f(X, t):
+    x, y = X
+    return [y, -x - 0.3*y]
+
+t = np.linspace(0, 20, 1001)
+sol = odeint(f, [2, 0], t)
+x, y = sol[:, 0], sol[:, 1]
+
+# time series x(t)
+fig, ax = plt.subplots()
+ax.plot(t, x, color="tab:blue")
+ax.set_xlim(0, 20)
+ax.set_ylim(-2.2, 2.2)
+ax.set_xlabel("t")
+ax.set_ylabel("x")
+
+# phase portrait (x, y)
+fig, ax = plt.subplots()
+ax.plot(x, y, color="tab:pink")
+ax.plot(2, 0, "o", color="black")
+ax.set_xlim(-2.5, 2.5)
+ax.set_ylim(-1.6, 1.6)
+ax.set_aspect("equal")
+ax.set_xlabel("x")
+ax.set_ylabel("y")
+plt.show()
+```
 ?! input #ogmk5 | 3
 What is the dimension of the phase space of $\frac{\mathrm d^3x}{\mathrm dt^3} + x\,\ddot x + \sin x = 0$?
 * How many initial conditions do you need to determine a solution?
@@ -142,14 +180,86 @@ Consequence: two different trajectories of an autonomous system never cross.
 The problem $\dot x = x^{1/3}$, $x(0) = 0$ has infinitely many solutions: $x(t) = 0$, $x(t) = \left(\frac{2t}3\right)^{3/2}$, and every solution that sits at zero for a while and then takes off. The right-hand side is continuous, but not Lipschitz at zero.
 
 Continuity of $f$ alone guarantees only <b>existence</b> (Peano's theorem), not uniqueness.
+
+The picture shows the zero solution and the solutions that leave zero at $t = 0$, $0.5$, $1$, $1.5$ and $2$, all through the same initial point.
+@@ x=0..3; y=-0.3..2; poly=0,0,0.12,0.023,0.265,0.074,0.425,0.151,0.595,0.25,0.77,0.368,0.955,0.508,1.14,0.663,1.335,0.84,1.53,1.03,1.73,1.239,1.935,1.465,2.14,1.704,2.35,1.961,2.565,2.236,2.78,2.523,3,2.828,def; poly=0,0,0.5,0,0.625,0.024,0.77,0.076,0.925,0.151,1.095,0.25,1.27,0.368,1.465,0.516,1.67,0.689,1.88,0.882,2.095,1.096,2.315,1.331,2.54,1.586,2.77,1.862,3,2.152,def; poly=0,0,1.015,0.001,1.095,0.016,1.185,0.043,1.285,0.083,1.395,0.135,1.57,0.234,1.755,0.357,1.95,0.504,2.15,0.671,2.355,0.859,2.565,1.066,2.78,1.293,3,1.54,def; poly=0,0,1.5,0,1.575,0.011,1.665,0.036,1.805,0.092,1.955,0.167,2.115,0.263,2.28,0.375,2.45,0.504,2.63,0.654,2.815,0.821,3,1,def; poly=0,0,2,0,2.05,0.006,2.145,0.03,2.25,0.068,2.36,0.118,2.48,0.181,2.605,0.256,2.73,0.34,3,0.544,def; poly=0,0,3,0,ex; pt=0,0
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.linspace(0, 3, 601)
+fig, ax = plt.subplots()
+for c in [0, 0.5, 1, 1.5, 2]:
+    # x = 0 until t = c, then x = (2(t - c)/3)^(3/2)
+    x = (2*np.maximum(t - c, 0)/3)**1.5
+    ax.plot(t, x, color="tab:blue")
+# the zero solution
+ax.plot(t, 0*t, color="tab:pink")
+# the initial point
+ax.plot(0, 0, "o", color="black")
+ax.set_xlim(0, 3)
+ax.set_ylim(-0.3, 2)
+plt.show()
+```
 > Blow-up in finite time
 A solution need not exist for all $t$. The problem $\dot x = x^2$, $x(0) = 1$ has the solution
 $$x(t) = \frac1{1-t},$$
 which escapes to infinity as $t\to1^-$. The local theorem speaks only about a small interval. A solution can be continued as long as it stays in a compact set; if it leaves every compact set in finite time, we say it <b>blows up</b>.
-@@ x=-0.5..1.5; y=-1..8; f=x<1?1/(1-x):NaN; vline=1
+
+A numerical solver notices the blow-up only by failing. Asked to integrate $\dot x = x^2$, $x(0) = 1$ up to $t = 2$, it stops just after $t = 1$: the step size it needs has become smaller than the spacing of floating-point numbers. The picture compares it with $\dot x = x$, $x(0) = 1$, whose solution $e^t$ exists for all $t$.
+@@ x=-0.2..2; y=-0.5..8; poly=0,1,0.165,1.198,0.274,1.377,0.366,1.578,0.445,1.802,0.512,2.05,0.57,2.326,0.62,2.63,0.663,2.966,0.7,3.335,0.733,3.74,0.761,4.184,0.786,4.67,0.827,5.779,0.859,7.092,0.884,8.637,0.913,11.461,0.927,13.734,0.94,16.53,ex; poly=0,1,0.17,1.185,0.34,1.405,0.49,1.632,0.64,1.896,0.78,2.181,0.91,2.484,1.04,2.829,1.16,3.19,1.28,3.597,1.39,4.015,1.5,4.482,1.61,5.003,1.71,5.529,1.81,6.11,1.91,6.753,2,7.389,def; vline=1
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import solve_ivp
+
+blow = solve_ivp(lambda t, x: x**2, [0, 2], [1],
+                 rtol=1e-8)
+# the solver gives up ...
+print(blow.message)
+print(blow.t[-1])        # ... just after t = 1
+calm = solve_ivp(lambda t, x: x, [0, 2], [1], rtol=1e-8,
+                 dense_output=True)
+
+fig, ax = plt.subplots()
+# x' = x^2
+ax.plot(blow.t, blow.y[0], color="tab:pink")
+T = np.linspace(0, 2, 201)
+# x' = x
+ax.plot(T, calm.sol(T)[0], color="tab:blue")
+ax.axvline(1)
+ax.set_xlim(-0.2, 2)
+ax.set_ylim(-0.5, 8)
+plt.show()
+```
 > Picard iterates in a picture
 For $\dot x = x$, $x(0) = 1$, the Picard iterates are $1$, $1 + t$, $1 + t + \frac{t^2}2$, … Each one is computed from the previous one by integrating, and together they approach the exact solution $e^t$. On a short interval the convergence is visible after a few steps; the contraction argument makes this precise.
-@@ x=0..1.5; y=0..4.6; f=exp(x); f=1+x; f=1+x+x^2/2; f=1+x+x^2/2+x^3/6; label=1.35,4.3,eᵗ
+
+The code computes the iterates with SymPy. Replace <i>f</i> by <i>x**2</i> to see the iterates of $\dot x = x^2$ chase a solution that blows up at $t = 1$.
+@@ x=0..1.5; y=0..4.6; poly=0,1,1.5,2.5,def; poly=0,1,0.19,1.208,0.38,1.452,0.57,1.732,0.75,2.031,0.93,2.362,1.12,2.747,1.31,3.168,1.5,3.625,def; poly=0,1,0.22,1.246,0.42,1.521,0.61,1.834,0.8,2.205,0.98,2.617,1.07,2.847,1.16,3.093,1.33,3.607,1.5,4.188,def; poly=0,1,0.23,1.259,0.34,1.405,0.44,1.553,0.54,1.716,0.64,1.895,0.74,2.094,0.83,2.29,0.92,2.503,1.01,2.735,1.1,2.988,1.18,3.231,1.26,3.492,1.34,3.773,1.42,4.075,1.5,4.398,def; poly=0,1,0.23,1.259,0.34,1.405,0.45,1.568,0.55,1.733,0.65,1.916,0.75,2.117,0.84,2.316,0.93,2.535,1.02,2.773,1.11,3.034,1.19,3.287,1.27,3.561,1.35,3.857,1.43,4.179,1.5,4.482,ex; label=1.35,4.3,eᵗ
+```python
+import numpy as np
+import sympy as sp
+import matplotlib.pyplot as plt
+
+t, s = sp.symbols("t s")
+# the equation x' = f(x)
+f = lambda x: x
+# x_0(t) = 1, the initial value
+x = sp.Integer(1)
+T = np.linspace(0, 1.5, 151)
+fig, ax = plt.subplots()
+for k in range(4):
+    x = 1 + sp.integrate(f(x.subs(t, s)), (s, 0, t))
+    print(x)
+    ax.plot(T, sp.lambdify(t, x)(T), color="tab:blue")
+# exact: e^t
+ax.plot(T, np.exp(T), color="tab:pink")
+ax.text(1.35, 4.3, "eᵗ")
+ax.set_xlim(0, 1.5)
+ax.set_ylim(0, 4.6)
+plt.show()
+```
 ?! tf #5e5ps | false
 If $f$ is continuous, the problem $\dot x = f(x)$, $x(0) = x_0$ always has exactly one solution.
 * Try $f(x) = x^{1/3}$ with $x_0 = 0$.
@@ -249,6 +359,36 @@ At what time does the solution of $\dot x = x^3$, $x(0) = 1$ blow up?
 An equation $\dot x = g(t)h(x)$ is <b>separable</b>: where $h(x)\neq0$,
 $$\int\frac{\mathrm dx}{h(x)} = \int g(t)\,\mathrm dt + C.$$
 Remember the solutions lost by dividing: every zero of $h$ gives a constant solution. Example: $\dot x = tx$ gives $\ln|x| = \frac{t^2}2 + C$, so $x = x_0e^{t^2/2}$, and $x\equiv0$ is included with $x_0 = 0$.
+> Solution curves and the slope field
+For $\dot x = -\frac tx$ separation gives $x\,\mathrm dx = -t\,\mathrm dt$, so $t^2 + x^2 = r^2$: the solution curves lie on circles. Each circle holds <b>two</b> solutions, the upper and the lower half, and each ends on the $t$ axis, where $-\frac tx$ is not defined.
+
+The grey segments are the <b>slope field</b>: at each point $(t, x)$ a short segment with slope $f(t, x)$. Every solution curve is tangent to it, so you can sketch the solutions before solving anything.
+@@ x=-5.4..5.4; y=-3.4..3.4; aspect=equal; seg=-5.08,-3.074,-4.92,-3.326,muted; seg=-4.59,-3.078,-4.41,-3.322,muted; seg=-4.09,-3.083,-3.91,-3.317,muted; seg=-3.6,-3.089,-3.4,-3.311,muted; seg=-3.11,-3.097,-2.89,-3.303,muted; seg=-2.62,-3.108,-2.38,-3.292,muted; seg=-2.13,-3.121,-1.87,-3.279,muted; seg=-1.64,-3.136,-1.36,-3.264,muted; seg=-1.14,-3.155,-0.86,-3.245,muted; seg=-0.65,-3.177,-0.35,-3.223,muted; seg=-0.15,-3.2,0.15,-3.2,muted; seg=0.35,-3.223,0.65,-3.177,muted; seg=0.86,-3.245,1.14,-3.155,muted; seg=1.36,-3.264,1.64,-3.136,muted; seg=1.87,-3.279,2.13,-3.121,muted; seg=2.38,-3.292,2.62,-3.108,muted; seg=2.89,-3.303,3.11,-3.097,muted; seg=3.4,-3.311,3.6,-3.089,muted; seg=3.91,-3.317,4.09,-3.083,muted; seg=4.41,-3.322,4.59,-3.078,muted; seg=4.92,-3.326,5.08,-3.074,muted; seg=-5.06,-2.149,-4.94,-2.422,muted; seg=-4.57,-2.152,-4.43,-2.419,muted; seg=-4.07,-2.155,-3.93,-2.416,muted; seg=-3.58,-2.16,-3.42,-2.411,muted; seg=-3.09,-2.166,-2.91,-2.405,muted; seg=-2.6,-2.175,-2.4,-2.396,muted; seg=-2.11,-2.187,-1.89,-2.384,muted; seg=-1.63,-2.203,-1.37,-2.368,muted; seg=-1.14,-2.226,-0.86,-2.346,muted; seg=-0.65,-2.254,-0.35,-2.318,muted; seg=-0.15,-2.286,0.15,-2.286,muted; seg=0.35,-2.318,0.65,-2.254,muted; seg=0.86,-2.346,1.14,-2.226,muted; seg=1.37,-2.368,1.63,-2.203,muted; seg=1.89,-2.384,2.11,-2.187,muted; seg=2.4,-2.396,2.6,-2.175,muted; seg=2.91,-2.405,3.09,-2.166,muted; seg=3.42,-2.411,3.58,-2.16,muted; seg=3.93,-2.416,4.07,-2.155,muted; seg=4.43,-2.419,4.57,-2.152,muted; seg=4.94,-2.422,5.06,-2.149,muted; seg=-5.04,-1.227,-4.96,-1.516,muted; seg=-4.54,-1.228,-4.46,-1.515,muted; seg=-4.05,-1.23,-3.95,-1.513,muted; seg=-3.55,-1.232,-3.45,-1.511,muted; seg=-3.06,-1.235,-2.94,-1.508,muted; seg=-2.57,-1.24,-2.43,-1.503,muted; seg=-2.08,-1.248,-1.92,-1.495,muted; seg=-1.6,-1.261,-1.4,-1.482,muted; seg=-1.12,-1.283,-0.88,-1.46,muted; seg=-0.64,-1.32,-0.36,-1.423,muted; seg=-0.15,-1.371,0.15,-1.371,muted; seg=0.36,-1.423,0.64,-1.32,muted; seg=0.88,-1.46,1.12,-1.283,muted; seg=1.4,-1.482,1.6,-1.261,muted; seg=1.92,-1.495,2.08,-1.248,muted; seg=2.43,-1.503,2.57,-1.24,muted; seg=2.94,-1.508,3.06,-1.235,muted; seg=3.45,-1.511,3.55,-1.232,muted; seg=3.95,-1.513,4.05,-1.23,muted; seg=4.46,-1.515,4.54,-1.228,muted; seg=4.96,-1.516,5.04,-1.227,muted; seg=-5.01,-0.308,-4.99,-0.607,muted; seg=-4.52,-0.308,-4.48,-0.606,muted; seg=-4.02,-0.308,-3.98,-0.606,muted; seg=-3.52,-0.308,-3.48,-0.606,muted; seg=-3.02,-0.309,-2.98,-0.605,muted; seg=-2.53,-0.31,-2.47,-0.605,muted; seg=-2.03,-0.311,-1.97,-0.603,muted; seg=-1.54,-0.314,-1.46,-0.601,muted; seg=-1.06,-0.321,-0.94,-0.594,muted; seg=-0.6,-0.346,-0.4,-0.568,muted; seg=-0.15,-0.457,0.15,-0.457,muted; seg=0.4,-0.568,0.6,-0.346,muted; seg=0.94,-0.594,1.06,-0.321,muted; seg=1.46,-0.601,1.54,-0.314,muted; seg=1.97,-0.603,2.03,-0.311,muted; seg=2.47,-0.605,2.53,-0.31,muted; seg=2.98,-0.605,3.02,-0.309,muted; seg=3.48,-0.606,3.52,-0.308,muted; seg=3.98,-0.606,4.02,-0.308,muted; seg=4.48,-0.606,4.52,-0.308,muted; seg=4.99,-0.607,5.01,-0.308,muted; seg=-5.01,0.308,-4.99,0.607,muted; seg=-4.52,0.308,-4.48,0.606,muted; seg=-4.02,0.308,-3.98,0.606,muted; seg=-3.52,0.308,-3.48,0.606,muted; seg=-3.02,0.309,-2.98,0.605,muted; seg=-2.53,0.31,-2.47,0.605,muted; seg=-2.03,0.311,-1.97,0.603,muted; seg=-1.54,0.314,-1.46,0.601,muted; seg=-1.06,0.321,-0.94,0.594,muted; seg=-0.6,0.346,-0.4,0.568,muted; seg=-0.15,0.457,0.15,0.457,muted; seg=0.4,0.568,0.6,0.346,muted; seg=0.94,0.594,1.06,0.321,muted; seg=1.46,0.601,1.54,0.314,muted; seg=1.97,0.603,2.03,0.311,muted; seg=2.47,0.605,2.53,0.31,muted; seg=2.98,0.605,3.02,0.309,muted; seg=3.48,0.606,3.52,0.308,muted; seg=3.98,0.606,4.02,0.308,muted; seg=4.48,0.606,4.52,0.308,muted; seg=4.99,0.607,5.01,0.308,muted; seg=-5.04,1.227,-4.96,1.516,muted; seg=-4.54,1.228,-4.46,1.515,muted; seg=-4.05,1.23,-3.95,1.513,muted; seg=-3.55,1.232,-3.45,1.511,muted; seg=-3.06,1.235,-2.94,1.508,muted; seg=-2.57,1.24,-2.43,1.503,muted; seg=-2.08,1.248,-1.92,1.495,muted; seg=-1.6,1.261,-1.4,1.482,muted; seg=-1.12,1.283,-0.88,1.46,muted; seg=-0.64,1.32,-0.36,1.423,muted; seg=-0.15,1.371,0.15,1.371,muted; seg=0.36,1.423,0.64,1.32,muted; seg=0.88,1.46,1.12,1.283,muted; seg=1.4,1.482,1.6,1.261,muted; seg=1.92,1.495,2.08,1.248,muted; seg=2.43,1.503,2.57,1.24,muted; seg=2.94,1.508,3.06,1.235,muted; seg=3.45,1.511,3.55,1.232,muted; seg=3.95,1.513,4.05,1.23,muted; seg=4.46,1.515,4.54,1.228,muted; seg=4.96,1.516,5.04,1.227,muted; seg=-5.06,2.149,-4.94,2.422,muted; seg=-4.57,2.152,-4.43,2.419,muted; seg=-4.07,2.155,-3.93,2.416,muted; seg=-3.58,2.16,-3.42,2.411,muted; seg=-3.09,2.166,-2.91,2.405,muted; seg=-2.6,2.175,-2.4,2.396,muted; seg=-2.11,2.187,-1.89,2.384,muted; seg=-1.63,2.203,-1.37,2.368,muted; seg=-1.14,2.226,-0.86,2.346,muted; seg=-0.65,2.254,-0.35,2.318,muted; seg=-0.15,2.286,0.15,2.286,muted; seg=0.35,2.318,0.65,2.254,muted; seg=0.86,2.346,1.14,2.226,muted; seg=1.37,2.368,1.63,2.203,muted; seg=1.89,2.384,2.11,2.187,muted; seg=2.4,2.396,2.6,2.175,muted; seg=2.91,2.405,3.09,2.166,muted; seg=3.42,2.411,3.58,2.16,muted; seg=3.93,2.416,4.07,2.155,muted; seg=4.43,2.419,4.57,2.152,muted; seg=4.94,2.422,5.06,2.149,muted; seg=-5.08,3.074,-4.92,3.326,muted; seg=-4.59,3.078,-4.41,3.322,muted; seg=-4.09,3.083,-3.91,3.317,muted; seg=-3.6,3.089,-3.4,3.311,muted; seg=-3.11,3.097,-2.89,3.303,muted; seg=-2.62,3.108,-2.38,3.292,muted; seg=-2.13,3.121,-1.87,3.279,muted; seg=-1.64,3.136,-1.36,3.264,muted; seg=-1.14,3.155,-0.86,3.245,muted; seg=-0.65,3.177,-0.35,3.223,muted; seg=-0.15,3.2,0.15,3.2,muted; seg=0.35,3.223,0.65,3.177,muted; seg=0.86,3.245,1.14,3.155,muted; seg=1.36,3.264,1.64,3.136,muted; seg=1.87,3.279,2.13,3.121,muted; seg=2.38,3.292,2.62,3.108,muted; seg=2.89,3.303,3.11,3.097,muted; seg=3.4,3.311,3.6,3.089,muted; seg=3.91,3.317,4.09,3.083,muted; seg=4.41,3.322,4.59,3.078,muted; seg=4.92,3.326,5.08,3.074,muted; poly=-1,0,-0.98,0.199,-0.92,0.392,-0.83,0.558,-0.71,0.704,-0.56,0.828,-0.38,0.925,-0.19,0.982,0,1,0.19,0.982,0.38,0.925,0.56,0.828,0.71,0.704,0.83,0.558,0.92,0.392,0.98,0.199,1,0,def; poly=-1,0,-0.98,-0.199,-0.92,-0.392,-0.83,-0.558,-0.71,-0.704,-0.56,-0.828,-0.38,-0.925,-0.19,-0.982,0,-1,0.19,-0.982,0.38,-0.925,0.56,-0.828,0.71,-0.704,0.83,-0.558,0.92,-0.392,0.98,-0.199,1,0,ex; poly=-2,0,-1.96,0.398,-1.84,0.784,-1.66,1.116,-1.42,1.408,-1.12,1.657,-0.76,1.85,-0.38,1.964,0,2,0.38,1.964,0.76,1.85,1.12,1.657,1.42,1.408,1.66,1.116,1.84,0.784,1.96,0.398,2,0,def; poly=-2,0,-1.96,-0.398,-1.84,-0.784,-1.66,-1.116,-1.42,-1.408,-1.12,-1.657,-0.76,-1.85,-0.38,-1.964,0,-2,0.38,-1.964,0.76,-1.85,1.12,-1.657,1.42,-1.408,1.66,-1.116,1.84,-0.784,1.96,-0.398,2,0,ex; poly=-3,0,-2.97,0.423,-2.94,0.597,-2.85,0.937,-2.76,1.176,-2.64,1.425,-2.49,1.673,-2.31,1.914,-2.13,2.113,-1.92,2.305,-1.68,2.485,-1.41,2.648,-1.14,2.775,-0.87,2.871,-0.57,2.945,-0.3,2.985,0,3,0.3,2.985,0.57,2.945,0.87,2.871,1.14,2.775,1.41,2.648,1.68,2.485,1.92,2.305,2.13,2.113,2.31,1.914,2.49,1.673,2.64,1.425,2.76,1.176,2.85,0.937,2.94,0.597,2.97,0.423,3,0,def; poly=-3,0,-2.97,-0.423,-2.94,-0.597,-2.85,-0.937,-2.76,-1.176,-2.64,-1.425,-2.49,-1.673,-2.31,-1.914,-2.13,-2.113,-1.92,-2.305,-1.68,-2.485,-1.41,-2.648,-1.14,-2.775,-0.87,-2.871,-0.57,-2.945,-0.3,-2.985,0,-3,0.3,-2.985,0.57,-2.945,0.87,-2.871,1.14,-2.775,1.41,-2.648,1.68,-2.485,1.92,-2.305,2.13,-2.113,2.31,-1.914,2.49,-1.673,2.64,-1.425,2.76,-1.176,2.85,-0.937,2.94,-0.597,2.97,-0.423,3,0,ex
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+fig, ax = plt.subplots()
+# slope field: at (t, x) a short segment with slope -t/x
+t, x = np.meshgrid(np.linspace(-5, 5, 21),
+                   np.linspace(-3.2, 3.2, 8))
+slope = -t/x
+# segments of length 0.3
+n = np.hypot(1, slope)/0.3
+ax.quiver(t, x, 1/n, slope/n, angles="xy",
+          scale_units="xy", scale=1, pivot="mid",
+          headwidth=0, headlength=0, headaxislength=0,
+          color="gray")
+# solution curves: the halves of t^2 + x^2 = r^2
+for r in [1, 2, 3]:
+    tt = np.linspace(-r, r, 201)
+    ax.plot(tt, np.sqrt(r**2 - tt**2), color="tab:blue")
+    ax.plot(tt, -np.sqrt(r**2 - tt**2), color="tab:pink")
+ax.set_xlim(-5.4, 5.4)
+ax.set_ylim(-3.4, 3.4)
+ax.set_aspect("equal")
+plt.show()
+```
 > Linear first-order equations
 For $\dot x + p(t)x = q(t)$ multiply by the <b>integrating factor</b> $\mu(t) = e^{\int p\,\mathrm dt}$:
 $$\frac{\mathrm d}{\mathrm dt}(\mu x) = \mu q\quad\Rightarrow\quad x(t) = \frac1{\mu(t)}\left(\int\mu q\,\mathrm dt + C\right).$$
@@ -256,8 +396,69 @@ With constant $p$ and $q$ the solution relaxes exponentially to the equilibrium 
 @@ x=0..4; y=0..3.5; f=3*(1-exp(-2*x)); f=3+0.5*exp(-2*x); f=3-3*exp(-2*x)+exp(-2*x)*1.5; hline=3; label=3.6,3.25,x* = 3
 > Substitutions
 Some nonlinear equations become linear after a substitution. For the <b>Bernoulli</b> equation $\dot x = ax - bx^n$, the variable $u = x^{1-n}$ satisfies the linear equation $\dot u = (1 - n)(au - b)$. The logistic equation ($n = 2$) is solved this way, giving $x = \frac{K}{1 + Ce^{-rt}}$.
+
+SymPy's <i>dsolve</i> finds the same formula. The picture shows it for $K = 1000$, $r = 1$ and four initial values; the solution that starts above $K$ decreases to it.
+@@ x=0..8; y=0..1800; poly=0,50,0.45,76,0.9,115,1.3,162,1.65,215,1.95,270,2.3,344,3.4,612,3.85,712,4.3,795,4.8,865,5.1,896,5.4,921,6.05,957,6.9,981,8,994,def; poly=0,300,0.4,390,1.4,635,1.85,732,2.15,786,2.45,832,2.75,870,3.1,905,3.45,931,3.85,953,4.75,980,6,994,8,999,def; poly=0,800,0.5,868,1,916,1.55,950,2.25,974,3,988,4,995,8,1000,def; poly=0,1600,0.15,1477,0.3,1385,0.45,1314,0.65,1243,0.85,1191,1.1,1143,1.4,1102,1.75,1070,2.1,1048,2.5,1032,3.55,1011,5.05,1002,8,1000,def; hline=1000
+```python
+import numpy as np
+import sympy as sp
+import matplotlib.pyplot as plt
+
+t = sp.symbols("t")
+P = sp.Function("P")
+ode = sp.Eq(P(t).diff(t), P(t)*(1 - P(t)/1000))
+T = np.linspace(0, 8, 161)
+fig, ax = plt.subplots()
+for N in [50, 300, 800, 1600]:
+    sol = sp.dsolve(ode, P(t), ics={P(0): N})
+    print(sol)
+    P_t = sp.lambdify(t, sol.rhs)
+    ax.plot(T, P_t(T), color="tab:blue")
+ax.axhline(1000)
+ax.set_xlim(0, 8)
+ax.set_ylim(0, 1800)
+plt.show()
+```
 > Check qualitatively
 A formula is easy to get wrong; the phase line is a quick check. Does the solution move towards the right equilibrium? Does it blow up where $\dot x$ grows superlinearly? Does it respect the constant solutions it cannot cross?
+> No formula: series and numerics
+Most equations have no solution formula. Two ways out:
+<ul><li>a <b>power series</b> $x(t) = \sum a_nt^n$: substitute it, compare coefficients and find the $a_n$ one by one. It is accurate near $t = 0$;</li><li>a <b>numerical solution</b>, accurate on any finite interval (see the lesson on numerical integration).</li></ul>
+For $\ddot x + 2t^2\dot x + x = 0$ with $x(0) = 1$, $\dot x(0) = 0$ the series is
+$$x(t) = 1 - \frac{t^2}2 + \frac{t^4}{24} + \frac{t^5}{10} - \frac{t^6}{720} + \dots$$
+The picture compares this truncated series (pink) with the numerical solution (blue). They agree for small $t$ and part ways after $t\approx1$.
+@@ x=0..3; y=0..1.3; poly=0,1,0.1,0.995,0.2,0.98,0.3,0.956,0.4,0.922,0.5,0.881,0.6,0.833,0.97,0.632,1.13,0.554,1.22,0.516,1.31,0.483,1.4,0.456,1.49,0.434,1.6,0.412,1.71,0.396,1.84,0.383,1.99,0.371,2.4,0.353,3,0.337,def; poly=0,1,0.09,0.996,0.18,0.984,0.27,0.964,0.37,0.933,0.46,0.898,0.55,0.858,0.91,0.676,1,0.64,1.07,0.62,1.12,0.612,1.16,0.609,1.2,0.611,1.24,0.618,1.31,0.643,1.38,0.69,1.43,0.738,1.47,0.787,1.51,0.845,1.55,0.915,1.63,1.09,1.71,1.322,1.78,1.577,1.85,1.888,1.92,2.263,1.98,2.64,ex
+```python
+import numpy as np
+import sympy as sp
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+# the series solution, with SymPy
+t = sp.symbols("t")
+x = sp.Function("x")
+ode = x(t).diff(t, 2) + 2*t**2*x(t).diff(t) + x(t)
+sol = sp.dsolve(ode, n=8,
+                hint="2nd_power_series_ordinary")
+C1, C2 = sp.symbols("C1 C2")
+# x(0)=1, x'(0)=0
+series = sol.rhs.removeO().subs({C1: 0, C2: 1})
+print(series)
+
+# the numerical solution: x' = y, y' = -x - 2t^2 y
+def f(X, t):
+    x, y = X
+    return [y, -x - 2*t**2*y]
+
+T = np.linspace(0, 3, 301)
+num = odeint(f, [1, 0], T)[:, 0]
+fig, ax = plt.subplots()
+ax.plot(T, num, color="tab:blue")
+ax.plot(T, sp.lambdify(t, series)(T), color="tab:pink")
+ax.set_xlim(0, 3)
+ax.set_ylim(0, 1.3)
+plt.show()
+```
 ?! expr #367rc | 1/(2 - t) | var=t | dom=0..1.5
 Solve $\dot x = x^2$ with $x(0) = \frac12$.
 * Separate: $-\frac1x = t + C$.
@@ -385,9 +586,67 @@ For $t\to-\infty$ we get the <b>$\alpha$-limit set</b>. For a trajectory approac
 A flow changes volumes according to the divergence. If $V(t)$ is the volume of the image $D(t)$ of a region $D$ at time $t$, then
 $$\dot V = \int_{D(t)} \operatorname{div} f\,\mathrm dx.$$
 If $\operatorname{div} f = 0$ (Hamiltonian systems, for instance), volume is preserved. If $\operatorname{div} f<0$, volumes shrink: such a system is <b>dissipative</b>, and its trajectories settle onto a set of zero volume, an <b>attractor</b>.
+
+The picture shows it for the damped oscillator $\dot x = y$, $\dot y = -x - 0.5\,y$, where $\operatorname{div} f = -0.5$. A disc of initial conditions (blue) is carried along its orbit (grey); at $t = 2$ (pink) and $t = 4$ (green) its area is $e^{-1}\approx0.37$ and $e^{-2}\approx0.14$ times the original.
+@@ x=-1.4..2.2; y=-1.3..0.8; aspect=equal; fill=2,0,1.998,0.042,1.991,0.083,1.98,0.124,1.965,0.163,1.946,0.2,1.924,0.235,1.897,0.268,1.868,0.297,1.835,0.324,1.8,0.346,1.763,0.365,1.724,0.38,1.683,0.391,1.642,0.398,1.6,0.4,1.558,0.398,1.517,0.391,1.476,0.38,1.437,0.365,1.4,0.346,1.365,0.324,1.332,0.297,1.303,0.268,1.276,0.235,1.254,0.2,1.235,0.163,1.22,0.124,1.209,0.083,1.202,0.042,1.2,0,1.202,-0.042,1.209,-0.083,1.22,-0.124,1.235,-0.163,1.254,-0.2,1.276,-0.235,1.303,-0.268,1.332,-0.297,1.365,-0.324,1.4,-0.346,1.437,-0.365,1.476,-0.38,1.517,-0.391,1.558,-0.398,1.6,-0.4,1.642,-0.398,1.683,-0.391,1.724,-0.38,1.763,-0.365,1.8,-0.346,1.835,-0.324,1.868,-0.297,1.897,-0.268,1.924,-0.235,1.946,-0.2,1.965,-0.163,1.98,-0.124,1.991,-0.083,1.998,-0.042,2,0,2,0,def; fill=-0.141,-1.17,-0.117,-1.184,-0.092,-1.195,-0.068,-1.203,-0.044,-1.209,-0.021,-1.211,0.002,-1.211,0.023,-1.207,0.042,-1.201,0.06,-1.191,0.075,-1.179,0.089,-1.164,0.101,-1.146,0.11,-1.127,0.117,-1.105,0.121,-1.081,0.123,-1.056,0.122,-1.029,0.118,-1.002,0.112,-0.974,0.104,-0.945,0.093,-0.916,0.08,-0.887,0.065,-0.859,0.047,-0.832,0.028,-0.806,0.008,-0.781,-0.014,-0.758,-0.037,-0.737,-0.06,-0.718,-0.085,-0.702,-0.109,-0.688,-0.134,-0.677,-0.158,-0.669,-0.182,-0.663,-0.206,-0.661,-0.228,-0.661,-0.249,-0.665,-0.268,-0.671,-0.286,-0.681,-0.302,-0.693,-0.315,-0.708,-0.327,-0.726,-0.336,-0.745,-0.343,-0.767,-0.347,-0.791,-0.349,-0.816,-0.348,-0.843,-0.344,-0.87,-0.338,-0.898,-0.33,-0.927,-0.319,-0.956,-0.306,-0.985,-0.291,-1.013,-0.273,-1.04,-0.255,-1.066,-0.234,-1.091,-0.212,-1.114,-0.189,-1.135,-0.166,-1.154,-0.141,-1.17,-0.141,-1.17,ex; fill=-0.674,0.508,-0.684,0.498,-0.693,0.488,-0.699,0.477,-0.704,0.465,-0.707,0.452,-0.708,0.439,-0.708,0.425,-0.705,0.411,-0.701,0.398,-0.695,0.384,-0.687,0.37,-0.678,0.357,-0.667,0.345,-0.655,0.333,-0.641,0.322,-0.626,0.312,-0.611,0.303,-0.594,0.295,-0.577,0.288,-0.56,0.282,-0.542,0.278,-0.525,0.276,-0.507,0.274,-0.49,0.274,-0.474,0.276,-0.458,0.279,-0.443,0.283,-0.429,0.289,-0.416,0.296,-0.405,0.305,-0.395,0.314,-0.387,0.324,-0.38,0.335,-0.375,0.348,-0.372,0.36,-0.371,0.373,-0.371,0.387,-0.374,0.401,-0.378,0.414,-0.384,0.428,-0.392,0.442,-0.401,0.455,-0.412,0.467,-0.425,0.479,-0.438,0.49,-0.453,0.5,-0.468,0.509,-0.485,0.517,-0.502,0.524,-0.519,0.53,-0.537,0.534,-0.554,0.536,-0.572,0.538,-0.589,0.538,-0.606,0.536,-0.622,0.533,-0.636,0.529,-0.65,0.523,-0.663,0.516,-0.674,0.508,-0.674,0.508,prf; poly=1.6,0,1.595,-0.125,1.58,-0.245,1.556,-0.358,1.513,-0.491,1.47,-0.588,1.406,-0.7,1.331,-0.799,1.246,-0.886,1.154,-0.96,1.055,-1.021,0.95,-1.069,0.841,-1.104,0.73,-1.127,0.594,-1.138,0.48,-1.135,0.345,-1.117,0.212,-1.084,0.064,-1.029,-0.056,-0.97,-0.186,-0.888,-0.304,-0.794,-0.408,-0.692,-0.497,-0.584,-0.571,-0.472,-0.636,-0.342,-0.681,-0.215,-0.705,-0.091,-0.711,0.025,-0.698,0.131,-0.664,0.238,-0.613,0.327,-0.54,0.406,muted
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+def f(X, t):
+    x, y = X
+    return [y, -x - 0.5*y]
+
+# the shoelace formula
+def area(x, y):
+    xs, ys = np.roll(x, 1), np.roll(y, 1)
+    return abs(np.dot(x, ys) - np.dot(y, xs))/2
+
+s = np.linspace(0, 2*np.pi, 61)
+disc = np.c_[1.6 + 0.4*np.cos(s), 0.4*np.sin(s)]
+times = [0, 2, 4]
+paths = np.array([odeint(f, p, times) for p in disc])
+fig, ax = plt.subplots()
+centre = odeint(f, [1.6, 0], np.linspace(0, 4, 201))
+ax.plot(centre[:, 0], centre[:, 1], color="gray")
+colours = ["tab:blue", "tab:pink", "tab:green"]
+for k, c in enumerate(colours):
+    x, y = paths[:, k, 0], paths[:, k, 1]
+    ax.fill(x, y, color=c, alpha=0.3)
+    # = e^(-0.5 t)
+    print(times[k], area(x, y)/area(*disc.T))
+ax.set_xlim(-1.4, 2.2)
+ax.set_ylim(-1.3, 0.8)
+ax.set_aspect("equal")
+plt.show()
+```
 > A limit set you can see
 For $\dot r = r(1 - r^2)$, $\dot\theta = 1$, every trajectory except the origin spirals onto the unit circle. Its $\omega$-limit set is the whole circle, although the trajectory never reaches it. Going backwards in time, trajectories inside the circle come from the origin ($\alpha$-limit set $\{0\}$), and trajectories outside come from infinity.
-@@ x=-2.2..2.2; y=-1.4..1.4; aspect=equal; poly=0.05,0,0.077,0.073,0.061,0.149,0.019,0.214,-0.039,0.265,-0.107,0.302,-0.181,0.325,-0.259,0.334,-0.335,0.33,-0.411,0.313,-0.485,0.285,-0.555,0.246,-0.616,0.198,-0.671,0.141,-0.717,0.077,-0.753,0.009,-0.78,-0.065,-0.798,-0.144,-0.805,-0.221,-0.802,-0.3,-0.789,-0.38,-0.767,-0.458,-0.737,-0.53,-0.699,-0.599,-0.653,-0.664,-0.601,-0.725,-0.542,-0.78,-0.478,-0.829,-0.412,-0.87,-0.343,-0.905,-0.271,-0.934,-0.196,-0.957,-0.12,-0.973,-0.042,-0.982,0.037,-0.985,0.116,-0.981,0.194,-0.97,0.272,-0.953,0.347,-0.929,0.421,-0.9,0.492,-0.864,0.56,-0.823,0.624,-0.776,0.685,-0.724,0.741,-0.667,0.792,-0.606,0.838,-0.541,0.879,-0.473,0.914,-0.401,0.944,-0.327,0.967,-0.25,0.984,-0.172,0.995,-0.093,0.999,-0.013,0.997,0.067,0.989,0.146,0.974,0.225,0.953,0.302,0.926,0.377,0.893,0.45,0.854,0.52,0.81,0.586,0.76,0.649,0.706,0.708,0.647,0.762,0.584,0.811,0.518,0.856,0.447,0.894,0.375,0.927,0.299,0.954,0.222,0.975,0.143,0.99,0.064,0.998,-0.016,1,-0.096,0.995,-0.175,0.985,-0.253,0.967,-0.33,0.944,-0.404,0.915,-0.476,0.879,-0.545,0.839,-0.61,0.792,-0.671,0.741,-0.728,0.685,-0.781,0.625,-0.828,0.56,-0.87,0.492,-0.907,0.421,-0.911,0.412; vec=0.629,-0.787,0.734,-0.675,ink; poly=2,1.35,1.85,1.29,1.73,1.25,1.6,1.2,1.49,1.16,1.38,1.13,1.26,1.11,1.14,1.08,1.03,1.07,0.913,1.06,0.797,1.06,0.681,1.06,0.564,1.06,0.449,1.07,0.336,1.08,0.221,1.08,0.105,1.07,-0.008,1.06,-0.124,1.04,-0.235,1.01,-0.342,0.973,-0.444,0.924,-0.54,0.865,-0.633,0.794,-0.718,0.714,-0.793,0.625,-0.858,0.529,-0.911,0.427,-0.953,0.319,-0.982,0.207,-0.999,0.093,-1,-0.022,-0.993,-0.137,-0.97,-0.25,-0.934,-0.359,-0.887,-0.464,-0.828,-0.563,-0.757,-0.654,-0.677,-0.736,-0.588,-0.809,-0.492,-0.871,-0.388,-0.922,-0.28,-0.96,-0.168,-0.986,-0.054,-0.999,0.061,-0.998,0.175,-0.985,0.287,-0.958,0.395,-0.919,0.498,-0.867,0.594,-0.804,0.683,-0.731,0.762,-0.648,0.831,-0.556,0.89,-0.457,0.936,-0.352,0.97,-0.242,0.992,-0.129,1,-0.014,0.995,0.1,0.977,0.214,0.946,0.325,0.902,0.431,0.847,0.532,0.78,0.625,0.703,0.711,0.617,0.787,0.523,0.852,0.422,0.907,0.315,0.949,0.204,0.979,0.09,0.996,-0.025,1,-0.139,0.99,-0.252,0.968,-0.361,0.932,-0.466,0.885,-0.564,0.825,-0.655,0.755,-0.738,0.675,-0.81,0.586,-0.872,0.489,-0.923,0.386,-0.961,0.277,-0.986,0.165,-0.999,0.051,-0.998,-0.064,-0.986,-0.168; vec=-0.32,-0.96,-0.168,-0.986,ink; hole=0,0
+@@ x=-2.4..2.4; y=-1.65..1.65; aspect=equal; poly=0.05,0,0.073,0.042,0.076,0.096,0.058,0.155,0.023,0.209,-0.025,0.256,-0.084,0.292,-0.153,0.318,-0.226,0.332,-0.298,0.333,-0.368,0.324,-0.504,0.276,-0.621,0.193,-0.715,0.08,-0.769,-0.03,-0.799,-0.152,-0.803,-0.283,-0.783,-0.406,-0.739,-0.526,-0.673,-0.638,-0.588,-0.738,-0.478,-0.829,-0.361,-0.897,-0.225,-0.949,-0.091,-0.977,0.057,-0.984,0.194,-0.97,0.338,-0.933,0.466,-0.878,0.593,-0.8,0.699,-0.71,0.798,-0.598,0.874,-0.481,0.937,-0.345,0.976,-0.211,0.997,-0.063,0.996,0.077,0.974,0.225,0.933,0.359,0.874,0.485,0.798,0.603,0.699,0.715,0.592,0.806,0.474,0.88,0.347,0.938,0.203,0.979,0.064,0.998,-0.076,0.997,-0.214,0.977,-0.358,0.934,-0.485,0.875,-0.602,0.798,-0.708,0.707,-0.805,0.593,-0.86,0.51,-0.907,0.421,-0.944,0.329,-0.973,0.233,-0.991,0.134,-0.999,0.035,-0.998,-0.065,-0.986,-0.164,-0.965,-0.262,-0.934,-0.357,-0.894,-0.449,-0.844,-0.536,-0.787,-0.617,-0.721,-0.693,-0.648,-0.761,-0.561,-0.828,-0.385,-0.923,-0.194,-0.981,0.004,-1,0.203,-0.979,0.393,-0.919,0.568,-0.823,0.72,-0.694,0.786,-0.618,0.844,-0.537,def; pt=0.05,0; poly=1.6,0,1.455,0.102,1.335,0.202,0.955,0.585,0.804,0.72,0.619,0.848,0.431,0.938,0.304,0.979,0.173,1.004,0.041,1.014,-0.09,1.007,-0.219,0.984,-0.344,0.946,-0.463,0.892,-0.574,0.823,-0.668,0.748,-0.746,0.67,-0.815,0.583,-0.873,0.49,-0.922,0.391,-0.959,0.288,-0.984,0.181,-0.998,0.072,-1,-0.038,-0.989,-0.148,-0.967,-0.256,-0.933,-0.36,-0.888,-0.46,-0.832,-0.555,-0.766,-0.643,-0.691,-0.723,-0.591,-0.807,-0.482,-0.876,-0.364,-0.932,-0.25,-0.968,-0.122,-0.993,-0.002,-1,0.127,-0.992,0.245,-0.97,0.369,-0.93,0.477,-0.879,0.587,-0.809,0.68,-0.733,0.769,-0.639,0.84,-0.542,0.903,-0.429,0.948,-0.318,0.981,-0.192,0.998,-0.063,0.998,0.067,0.983,0.186,0.95,0.312,0.906,0.423,0.844,0.537,0.773,0.634,0.685,0.729,0.584,0.812,0.474,0.88,0.365,0.931,0.242,0.97,0.124,0.992,-0.006,1,-0.126,0.992,-0.253,0.967,-0.377,0.926,-0.493,0.87,-0.594,0.804,-0.693,0.721,-0.775,0.633,-0.845,0.535,-0.907,0.421,-0.951,0.31,-0.983,0.184,-0.998,0.065,-0.998,-0.065,-0.983,-0.184,-0.951,-0.31,-0.907,-0.422,-0.844,-0.536,-0.774,-0.633,-0.686,-0.728,-0.594,-0.805,-0.484,-0.875,-0.367,-0.93,-0.253,-0.968,-0.125,-0.992,-0.006,-1,0.124,-0.992,0.252,-0.968,0.375,-0.927,0.483,-0.875,0.593,-0.805,0.685,-0.729,0.774,-0.634,0.844,-0.537,ex; pt=1.6,0
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+# r' = r(1 - r^2), theta' = 1
+def f(X, t):
+    x, y = X
+    r2 = x**2 + y**2
+    return [x*(1 - r2) - y, y*(1 - r2) + x]
+
+t = np.linspace(0, 12, 1201)
+fig, ax = plt.subplots()
+starts = [([0.05, 0], "tab:blue"), ([1.6, 0], "tab:pink")]
+for start, c in starts:
+    sol = odeint(f, start, t)
+    ax.plot(sol[:, 0], sol[:, 1], color=c)
+    ax.plot(*start, "o", color="black")
+ax.set_xlim(-2.4, 2.4)
+ax.set_ylim(-1.65, 1.65)
+ax.set_aspect("equal")
+plt.show()
+```
 ?! tf #r7zo9 | true
 The flow of an autonomous system satisfies $\varphi_t\circ\varphi_s = \varphi_{t+s}$.
 * Start at $\varphi_s(x)$ and flow for time $t$. Which initial value problem does that solve?
@@ -495,6 +754,28 @@ Which set is positively invariant for $\dot x = -x^3$?
 If $f$ is Lipschitz with constant $L$, two solutions of $\dot x = f(x)$ satisfy
 $$|x(t) - y(t)|\le|x(0) - y(0)|\,e^{L|t|}.$$
 This follows from <b>Gronwall's inequality</b>: if $u(t)\le C + \int_0^tLu(s)\,\mathrm ds$, then $u(t)\le Ce^{Lt}$. So on every finite time interval, solutions depend continuously on the initial condition. The bound may grow exponentially, which is exactly what happens in chaotic systems.
+
+The picture shows two solutions of the pendulum $\ddot\theta = -\sin\theta$, released at rest from $\theta = 2.9$ (blue) and $\theta = 3$ (pink). They stay close for a while, then drift apart because their periods differ. The estimate allows this: it promises closeness only on bounded time intervals, and $e^{Lt}$ grows fast.
+@@ x=0..30; y=-3.5..3.5; poly=0,2.9,0.58,2.859,1.12,2.734,1.6,2.526,2.02,2.236,2.4,1.855,2.78,1.338,4.1,-1.106,4.42,-1.597,4.76,-2.007,5.2,-2.387,5.7,-2.66,5.98,-2.758,6.28,-2.831,6.6,-2.878,6.94,-2.899,7.28,-2.892,7.6,-2.859,7.9,-2.802,8.18,-2.722,8.68,-2.494,9.14,-2.151,9.5,-1.762,9.86,-1.248,11.04,0.963,11.6,1.8,11.94,2.161,12.32,2.452,12.74,2.667,13.2,2.809,13.56,2.871,13.94,2.899,14.32,2.891,14.7,2.847,15.04,2.772,15.36,2.663,15.66,2.519,15.92,2.351,16.36,1.953,16.78,1.408,17.16,0.769,18.14,-1.096,18.46,-1.588,18.8,-2.001,19.24,-2.383,19.74,-2.657,20.02,-2.756,20.3,-2.826,20.62,-2.875,20.94,-2.898,21.3,-2.894,21.64,-2.86,21.96,-2.799,22.26,-2.71,22.54,-2.594,22.8,-2.449,23.26,-2.081,23.62,-1.667,23.96,-1.16,25,0.809,25.44,1.528,25.92,2.099,26.18,2.322,26.46,2.508,26.86,2.695,27.3,2.821,27.78,2.888,28.3,2.895,28.8,2.838,29.24,2.725,29.64,2.555,30,2.326,def; poly=0,3,0.74,2.96,1.08,2.909,1.4,2.838,1.94,2.642,2.42,2.352,2.86,1.943,3.26,1.417,3.64,0.775,4.66,-1.166,5.02,-1.702,5.38,-2.112,5.88,-2.503,6.14,-2.643,6.44,-2.765,6.76,-2.859,7.12,-2.93,7.52,-2.977,7.94,-2.999,8.72,-2.97,9.08,-2.923,9.4,-2.858,9.7,-2.771,9.98,-2.66,10.46,-2.38,10.9,-1.984,11.32,-1.444,11.72,-0.771,12.74,1.17,13.1,1.705,13.48,2.134,13.98,2.517,14.26,2.663,14.56,2.78,14.9,2.874,15.26,2.94,15.66,2.982,16.1,3,16.54,2.989,16.96,2.952,17.34,2.889,17.68,2.802,18,2.685,18.28,2.546,18.8,2.163,19.18,1.745,19.56,1.188,20.62,-0.825,21.04,-1.516,21.5,-2.077,22.02,-2.494,22.34,-2.664,22.7,-2.8,23.1,-2.899,23.56,-2.967,24.08,-2.998,24.62,-2.989,25.12,-2.941,25.56,-2.857,26.02,-2.71,26.44,-2.498,26.82,-2.215,27.16,-1.866,27.74,-1.015,28.66,0.755,29.06,1.43,29.52,2.018,30,2.43,ex
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.integrate import odeint
+
+# the pendulum theta'' = -sin(theta)
+def f(X, t):
+    th, om = X
+    return [om, -np.sin(th)]
+
+t = np.linspace(0, 30, 1501)
+fig, ax = plt.subplots()
+for th0, c in [(2.9, "tab:blue"), (3.0, "tab:pink")]:
+    sol = odeint(f, [th0, 0], t)
+    ax.plot(t, sol[:, 0], color=c)
+ax.set_xlim(0, 30)
+ax.set_ylim(-3.5, 3.5)
+plt.show()
+```
 > The variational equation
 How does a small change $\delta_0$ of the initial condition propagate? Linearize along the solution $x(t)$:
 $$\dot\delta = Df\bigl(x(t)\bigr)\,\delta.$$
@@ -576,12 +857,85 @@ Gronwall's estimate $|x(t) - y(t)|\le|x(0) - y(0)|e^{Lt}$ is only an upper bound
 Replace the derivative by a difference quotient:
 $$x_{n+1} = x_n + h\,f(x_n).$$
 Each step makes a local error of order $h^2$; over a fixed time $T$, with $\frac Th$ steps, the global error is of order $h$. Euler's method is <b>first order</b>: halving $h$ halves the error.
+
+The picture: Euler's method for $\dot x = x$, $x(0) = 1$ with $h = 0.5$ (pink) and $h = 0.25$ (green), against the exact solution $e^t$ (blue). At $t = 2$ the errors are $2.33$ and $1.43$; for small $h$ halving the step halves the error.
+@@ x=0..2.1; y=0..8; poly=0,1,0.17,1.185,0.34,1.405,0.49,1.632,0.64,1.896,0.78,2.181,0.91,2.484,1.04,2.829,1.16,3.19,1.28,3.597,1.39,4.015,1.5,4.482,1.61,5.003,1.71,5.529,1.81,6.11,1.91,6.753,2,7.389,def; poly=0,1,0.5,1.5,1,2.25,1.5,3.375,2,5.062,ex; pt=0,1; pt=0.5,1.5; pt=1,2.25; pt=1.5,3.375; pt=2,5.062; poly=0,1,0.25,1.25,0.5,1.562,0.75,1.953,1,2.441,1.25,3.052,1.5,3.815,1.75,4.768,2,5.96,prf; pt=0,1; pt=0.25,1.25; pt=0.5,1.562; pt=0.75,1.953; pt=1,2.441; pt=1.25,3.052; pt=1.5,3.815; pt=1.75,4.768; pt=2,5.96
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# x' = x, x(0) = 1
+f = lambda x: x
+T = np.linspace(0, 2, 201)
+fig, ax = plt.subplots()
+ax.plot(T, np.exp(T), color="tab:blue")
+for h, c in [(0.5, "tab:pink"), (0.25, "tab:green")]:
+    t, x = [0], [1]
+    while t[-1] < 2 - 1e-9:
+        # one Euler step
+        x.append(x[-1] + h*f(x[-1]))
+        t.append(t[-1] + h)
+    ax.plot(t, x, "o-", color=c)
+    # the error at t = 2
+    print(h, np.exp(2) - x[-1])
+ax.set_xlim(0, 2.1)
+ax.set_ylim(0, 8)
+plt.show()
+```
 > Better methods
 <ul><li><b>Improved Euler</b> (Heun): predict $\tilde x = x_n + hf(x_n)$, then $x_{n+1} = x_n + \frac h2\bigl(f(x_n) + f(\tilde x)\bigr)$. Second order.</li><li><b>Runge–Kutta 4</b>: four slope evaluations per step, combined with weights $\frac16, \frac13, \frac13, \frac16$. Fourth order: halving $h$ divides the error by $16$. The workhorse of computational dynamics (all figures in this course were computed with it).</li></ul>
 > Stability and stiffness
 For $\dot x = -\lambda x$ Euler gives $x_{n+1} = (1 - h\lambda)x_n$, which decays only if $|1 - h\lambda|<1$, i.e. $h<\frac2\lambda$. A <b>stiff</b> system has very different time scales; the fastest one forces a tiny step even when the solution is slowly varying. Implicit methods (backward Euler, $x_{n+1} = x_n + hf(x_{n+1})$) avoid this restriction.
+
+The picture: Euler's method for $\dot x = -10x$, $x(0) = 1$, where $\frac2\lambda = 0.2$. With $h = 0.05$ (blue) the solution decays smoothly; with $h = 0.15$ (green) it overshoots and oscillates, but decays; with $h = 0.21$ (pink) it oscillates with growing amplitude, although the true solution goes to $0$.
+@@ x=0..2; y=-3..3; poly=0,1,0.05,0.5,0.1,0.25,0.15,0.125,0.2,0.062,0.25,0.031,0.35,0.008,0.5,0.001,2,0,def; poly=0,1,0.15,-0.5,0.3,0.25,0.45,-0.125,0.6,0.062,0.75,-0.031,0.9,0.016,1.05,-0.008,1.2,0.004,1.95,0,prf; poly=0,1,0.21,-1.1,0.42,1.21,0.63,-1.331,0.84,1.464,1.05,-1.611,1.26,1.772,1.47,-1.949,1.68,2.144,1.89,-2.358,2.1,2.594,ex
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# x' = -lam x, x(0) = 1
+lam = 10
+fig, ax = plt.subplots()
+for h, c in [(0.05, "tab:blue"), (0.15, "tab:green"),
+             (0.21, "tab:pink")]:
+    k = np.arange(int(round(2/h)) + 1)
+    # Euler: x_(k+1) = (1 - h lam) x_k
+    ax.plot(h*k, (1 - h*lam)**k, color=c)
+ax.set_xlim(0, 2)
+ax.set_ylim(-3, 3)
+plt.show()
+```
 > Long-time integration
 Euler's method applied to the harmonic oscillator spirals outward: energy grows by the factor $1 + h^2$ per step. <b>Symplectic</b> integrators (symplectic Euler, leapfrog) preserve phase-space area and keep the energy error bounded forever, which is essential for planetary orbits and Hamiltonian chaos. For chaotic systems no method follows the true orbit for long, but the <b>shadowing lemma</b> says that (for hyperbolic systems) a computed orbit stays close to some true orbit.
+
+The picture: $600$ steps with $h = 0.05$ for $\dot x = y$, $\dot y = -x$ from $(1, 0)$. Euler's method (pink) spirals outwards to radius about $2$; symplectic Euler (blue) updates the velocity first and the position with the new velocity, and stays on a closed curve next to the true circle.
+@@ x=-2.6..2.6; y=-2.4..2.4; aspect=equal; poly=1,0,0.993,-0.15,0.963,-0.298,0.911,-0.44,0.865,-0.53,0.779,-0.655,0.675,-0.767,0.555,-0.862,0.467,-0.916,0.326,-0.979,0.177,-1.02,0.023,-1.039,-0.081,-1.039,-0.236,-1.019,-0.387,-0.976,-0.53,-0.911,-0.62,-0.855,-0.744,-0.756,-0.851,-0.639,-0.941,-0.506,-0.989,-0.411,-1.043,-0.26,-1.067,-0.155,-1.082,0.006,-1.078,0.114,-1.053,0.275,-1.023,0.38,-0.958,0.53,-0.903,0.625,-0.803,0.756,-0.725,0.834,-0.595,0.936,-0.5,0.993,-0.347,1.061,-0.185,1.105,-0.018,1.124,0.094,1.123,0.262,1.101,0.425,1.053,0.58,0.982,0.676,0.921,0.809,0.813,0.925,0.686,1.021,0.542,1.073,0.438,1.13,0.274,1.163,0.103,1.17,-0.072,1.159,-0.189,1.122,-0.361,1.06,-0.527,0.973,-0.682,0.902,-0.777,0.779,-0.907,0.687,-0.982,0.534,-1.078,0.425,-1.129,0.253,-1.184,0.073,-1.213,-0.109,-1.215,-0.23,-1.201,-0.408,-1.157,-0.523,-1.114,-0.686,-1.027,-0.787,-0.956,-0.924,-0.831,-1.005,-0.736,-1.108,-0.58,-1.163,-0.468,-1.224,-0.29,-1.25,-0.167,-1.266,0.022,-1.261,0.149,-1.229,0.336,-1.192,0.458,-1.115,0.634,-1.048,0.743,-0.929,0.895,-0.837,0.986,-0.683,1.104,-0.571,1.169,-0.392,1.246,-0.202,1.296,-0.006,1.316,0.191,1.307,0.386,1.269,0.573,1.201,0.749,1.107,0.857,1.029,1.005,0.893,1.131,0.735,1.233,0.56,1.286,0.436,1.342,0.24,1.368,0.037,1.363,-0.169,1.342,-0.304,1.287,-0.503,1.202,-0.692,1.089,-0.867,0.999,-0.974,0.846,-1.117,0.672,-1.235,0.482,-1.326,0.348,-1.371,0.14,-1.413,-0.073,-1.424,-0.286,-1.402,-0.425,-1.37,-0.627,-1.296,-0.755,-1.23,-0.934,-1.108,-1.042,-1.012,-1.186,-0.848,-1.268,-0.727,-1.367,-0.532,-1.417,-0.393,-1.465,-0.178,-1.48,-0.031,-1.473,0.191,-1.45,0.338,-1.389,0.553,-1.33,0.69,-1.217,0.884,-1.125,1.004,-0.966,1.165,-0.848,1.259,-0.653,1.376,-0.513,1.438,-0.294,1.504,-0.066,1.537,0.165,1.535,0.393,1.499,0.615,1.429,0.825,1.326,1.017,1.192,1.134,1.088,1.288,0.91,1.415,0.71,1.511,0.492,1.573,0.262,1.601,0.024,1.593,-0.216,1.548,-0.453,1.499,-0.606,1.397,-0.827,1.263,-1.03,1.099,-1.211,0.975,-1.318,0.77,-1.454,0.546,-1.559,0.309,-1.629,0.145,-1.656,-0.104,-1.665,-0.353,-1.637,-0.596,-1.572,-0.752,-1.508,-0.972,-1.384,-1.108,-1.284,-1.292,-1.108,-1.4,-0.976,-1.535,-0.759,-1.607,-0.604,-1.686,-0.358,-1.717,-0.189,-1.733,0.07,-1.721,0.243,-1.672,0.5,-1.618,0.665,-1.506,0.903,-1.412,1.051,-1.244,1.255,-1.115,1.376,-0.901,1.533,-0.745,1.619,-0.497,1.719,-0.324,1.764,-0.057,1.8,0.213,1.795,0.481,1.749,0.739,1.664,0.983,1.541,1.207,1.382,1.405,1.191,1.573,0.971,1.706,0.728,1.803,0.467,1.859,0.193,1.874,-0.087,1.847,-0.367,1.778,-0.641,1.669,-0.903,1.521,-1.146,1.338,-1.366,1.123,-1.556,0.881,-1.712,0.708,-1.796,0.433,-1.889,0.147,-1.94,-0.145,-1.947,-0.339,-1.928,-0.625,-1.863,-0.9,-1.755,-1.156,-1.607,-1.314,-1.487,-1.527,-1.279,-1.707,-1.041,-1.85,-0.777,-1.924,-0.59,-1.998,-0.297,-2.022,-0.097,-2.022,0.207,-1.996,0.409,-1.92,0.705,-1.844,0.895,-1.696,1.165,-1.576,1.331,-1.364,1.558,-1.205,1.69,-0.943,1.858,-0.755,1.948,-0.457,2.046,-0.251,2.087,0.063,2.109,0.274,2.097,ex; poly=1,0,0.985,-0.15,0.948,-0.296,0.911,-0.39,0.839,-0.523,0.749,-0.644,0.641,-0.752,0.519,-0.842,0.431,-0.892,0.291,-0.949,0.194,-0.976,-0.054,-1,-0.3,-0.962,-0.439,-0.909,-0.568,-0.837,-0.685,-0.746,-0.786,-0.638,-0.844,-0.558,-0.915,-0.427,-0.965,-0.287,-0.987,-0.19,-1,-0.041,-0.991,0.109,-0.96,0.256,-0.908,0.398,-0.835,0.53,-0.775,0.612,-0.708,0.688,-0.595,0.789,-0.468,0.872,-0.331,0.936,-0.087,0.994,0.063,1,0.212,0.983,0.355,0.944,0.447,0.906,0.576,0.832,0.691,0.74,0.792,0.631,0.849,0.55,0.918,0.419,0.967,0.279,0.995,0.132,1,0.033,0.99,-0.117,0.958,-0.264,0.924,-0.359,0.857,-0.495,0.77,-0.619,0.666,-0.73,0.588,-0.794,0.46,-0.876,0.322,-0.939,0.226,-0.968,0.078,-0.995,-0.072,-0.999,-0.316,-0.957,-0.455,-0.902,-0.541,-0.854,-0.661,-0.767,-0.733,-0.699,-0.797,-0.624,-0.878,-0.5,-0.922,-0.411,-0.97,-0.271,-0.995,-0.124,-0.999,0.026,-0.989,0.126,-0.955,0.273,-0.9,0.414,-0.852,0.502,-0.764,0.626,-0.696,0.701,-0.581,0.8,-0.497,0.856,-0.361,0.923,-0.218,0.971,-0.069,0.996,0.081,0.999,0.325,0.954,0.462,0.898,0.549,0.85,0.668,0.761,0.739,0.693,0.802,0.617,0.883,0.493,0.943,0.357,0.982,0.213,1,0.065,0.999,-0.035,0.988,-0.135,0.953,-0.281,0.896,-0.422,0.848,-0.51,0.759,-0.633,0.653,-0.742,0.532,-0.834,0.399,-0.907,0.16,-0.983,0.011,-1,-0.139,-0.994,-0.285,-0.966,-0.38,-0.935,-0.514,-0.871,-0.597,-0.817,-0.674,-0.756,-0.777,-0.649,-0.862,-0.528,-0.909,-0.441,-0.961,-0.302,-0.992,-0.156,-1,-0.006,-0.986,0.143,-0.95,0.29,-0.914,0.384,-0.843,0.517,-0.753,0.64,-0.683,0.713,-0.566,0.81,-0.481,0.865,-0.345,0.93,-0.102,0.992,0.148,0.993,0.294,0.963,0.433,0.912,0.563,0.84,0.68,0.75,0.75,0.68,0.841,0.563,0.912,0.433,0.949,0.341,0.985,0.196,1,0.048,0.997,-0.052,0.975,-0.201,0.93,-0.345,0.864,-0.482,0.779,-0.607,0.677,-0.719,0.559,-0.815,0.474,-0.869,0.337,-0.933,0.192,-0.977,-0.057,-1,-0.302,-0.961,-0.441,-0.908,-0.57,-0.836,-0.687,-0.744,-0.756,-0.674,-0.845,-0.556,-0.916,-0.425,-0.966,-0.285,-0.987,-0.188,-1,-0.039,-0.997,0.061,-0.973,0.21,-0.927,0.353,-0.884,0.445,-0.805,0.574,-0.707,0.69,-0.633,0.759,-0.552,0.82,-0.421,0.897,-0.281,0.953,-0.134,0.988,0.115,0.996,0.358,0.943,0.493,0.882,0.578,0.831,0.693,0.738,0.793,0.629,0.875,0.506,0.919,0.417,0.954,0.324,0.988,0.179,1,0.03,0.99,-0.12,0.957,-0.267,0.923,-0.362,0.88,-0.453,0.799,-0.581,0.701,-0.696,0.626,-0.765,0.502,-0.852,0.367,-0.921,0.125,-0.989,-0.124,-0.995,-0.366,-0.94,-0.501,-0.878,-0.625,-0.797,-0.734,-0.697,-0.798,-0.622,-0.88,-0.498,-0.923,-0.409,-0.97,-0.268,-0.996,-0.121,-1,-0.021,-0.989,0.128,-0.955,0.275,-0.92,0.37,-0.851,0.505,-0.794,0.588,-0.694,0.703,-0.579,0.801,-0.45,0.882,-0.359,0.924,-0.215,0.971,-0.067,0.996,0.182,0.988,def
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# x' = y, y' = -x from (1, 0)
+h, n = 0.05, 600
+e = np.zeros((n + 1, 2))         # Euler
+# symplectic Euler
+s = np.zeros((n + 1, 2))
+e[0] = s[0] = [1, 0]
+for k in range(n):
+    x, y = e[k]
+    e[k + 1] = [x + h*y, y - h*x]
+    x, y = s[k]
+    # first the velocity,
+    y = y - h*x
+    # then the position with it
+    s[k + 1] = [x + h*y, y]
+fig, ax = plt.subplots()
+ax.plot(e[:, 0], e[:, 1], color="tab:pink")
+ax.plot(s[:, 0], s[:, 1], color="tab:blue")
+ax.set_xlim(-2.6, 2.6)
+ax.set_ylim(-2.4, 2.4)
+ax.set_aspect("equal")
+plt.show()
+```
 ?! input #xq6q0 | 2.25; 9/4
 Use Euler's method with $h = 0.5$ to approximate $x(1)$ for $\dot x = x$, $x(0) = 1$.
 * Each step multiplies by $1 + h$.

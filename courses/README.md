@@ -109,6 +109,7 @@ Prompt text with $TeX$
 + $x^2$ :: @ x=-2..2; f=x^2             "+ left :: right" is a pair (the right side may be a figure)
 - @ x=-2..2; f=sin(x)                   "- right" alone is a decoy that nothing matches
 ? gen | name                          a fresh instance from this course's generators.js
+```python                             code in a card or question, shown closed under its figures; ends with ```
 ?! mc                                 "?!" instead of "?" (any kind): every student meets it, see below
 ```
 
@@ -217,7 +218,7 @@ app keeps working, and the browser console names the file.
 `x=a..b; y=c..d; aspect=equal; axes=off` then any of:
 `f=expr` · `seq=expr(n)` · `rec=a1; expr(a)` · `param=x(t),y(t),t0,t1` · `shade=f,g,a,b` ·
 `rect=upper|lower,f,a,b,n` · `tan=f,x0` · `sec=f,x1,x2` · `pt=x,y` · `hole=x,y` · `vline=x` ·
-`hline=y` · `band=y1,y2` · `vband=x1,x2` · `poly=x1,y1,...` · `circle=cx,cy,r` · `label=x,y,text`.
+`hline=y` · `band=y1,y2` · `vband=x1,x2` · `poly=x1,y1,...` (a broken line, ink; a colour name may end it) · `circle=cx,cy,r` · `label=x,y,text`.
 Expressions use `^`, `pi`, `E`, `sin cos tan asin acos atan sinh cosh exp ln sqrt abs floor sign cbrt`
 and ternaries (`x<0?-1:1`, `NaN` = gap). If `y` is omitted, the range is chosen automatically.
 
@@ -234,6 +235,13 @@ Usually you write `@`/`@@` lines straight into lessons.txt (MA I does). Optional
 keep its figures in a table, `figs.py`, which `python tools/insert_figs.py <id>` writes into
 lessons.txt. It removes all `@`/`@@` lines first, so use it only if the table is the source of
 truth for your course. It refuses to write if a table entry doesn't match exactly one item.
+
+**Code** (`` ```python `` … `` ``` ``) in a learn card or a question shows as a closed box
+"Code · Python" with a copy button: in a card under its figures, in a question in the explanation
+(after answering). Use it for the program that draws the figure, so students can run and change it.
+The lines are shown as written (no TeX, no HTML). A code line must not start like a lessons.txt line
+(`## `, `? `, `> `, `@ `, `+ ` …); the build says so. `courses/dynsys/codefigs.py` shows how a
+course can compute its `@@` figures by running the code in its cards.
 
 ## Lesson icons (icons.py)
 

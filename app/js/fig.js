@@ -10,7 +10,7 @@
    *   shade=f,g,a,b    region between f and g (g may be 0) on [a,b]
    *   rect=upper,f,a,b,n   Riemann rectangles (upper|lower)
    *   tan=f,x0   sec=f,x1,x2   pt=x,y   hole=x,y   vline=x   hline=y
-   *   band=y1,y2   vband=x1,x2   poly=x1,y1,x2,y2,...   circle=cx,cy,r   label=x,y,text
+   *   band=y1,y2   vband=x1,x2   poly=x1,y1,x2,y2,...[,colour] (ink by default)   circle=cx,cy,r   label=x,y,text
    * Vectors and linear maps (an optional last argument def|ex|prf|thm|ink|muted picks the colour; default def):
    *   vec=x,y          arrow from the origin to [x,y]      vec=x0,y0,x1,y1   arrow from [x0,y0] to [x1,y1]
    *   seg=x0,y0,x1,y1  segment                            line=x0,y0,x1,y1  the whole line through both points
@@ -216,10 +216,10 @@
         case "vband": a = splitArgs(it.v).map(num); body.unshift('<rect x="' + r2(px(Math.min(a[0], a[1]))) + '" y="' + PAD + '" width="' + r2(Math.abs(px(a[1]) - px(a[0]))) + '" height="' + h + '" style="fill:var(--prf);fill-opacity:.14"/>'); break;
         case "pt": a = splitArgs(it.v).map(num); body.push('<circle cx="' + r2(px(a[0])) + '" cy="' + r2(py(a[1])) + '" r="3.6" style="fill:var(--ink)"/>'); break;
         case "hole": a = splitArgs(it.v).map(num); body.push('<circle cx="' + r2(px(a[0])) + '" cy="' + r2(py(a[1])) + '" r="3.6" style="fill:var(--card);stroke:var(--ink)" stroke-width="1.6"/>'); break;
-        case "poly":
-          a = splitArgs(it.v).map(num); var pp = [];
+        case "poly":      // ink unless a colour name ends the list
+          a = splitArgs(it.v); c = NAMED.hasOwnProperty(a[a.length - 1]) ? NAMED[a.pop()] : NAMED.ink; a = a.map(num); var pp = [];
           for (k = 0; k + 1 < a.length; k += 2) pp.push(r2(px(a[k])) + "," + r2(py(a[k + 1])));
-          body.push('<polyline points="' + pp.join(" ") + '" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>');
+          body.push('<polyline points="' + pp.join(" ") + '" fill="none" style="stroke:' + c + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" ' + clip + "/>");
           break;
         case "circle": a = splitArgs(it.v).map(num); body.push('<ellipse cx="' + r2(px(a[0])) + '" cy="' + r2(py(a[1])) + '" rx="' + r2(px(a[0] + a[2]) - px(a[0])) + '" ry="' + r2(py(a[1]) - py(a[1] + a[2])) + '" fill="none" style="stroke:var(--def)" stroke-width="2"/>'); break;
         case "vec": case "seg": case "line":
