@@ -333,6 +333,17 @@ math mo.prime { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math
 .fig .fig-label { font: 11px var(--font-body); fill: var(--ink); }
 .fb .fig { background: color-mix(in srgb, var(--card) 70%, transparent); max-width: 300px; margin-bottom: 0; }
 .fb:has(.fig) { max-height: 52vh; }
+/* ```python … ``` under a figure: closed until tapped */
+.code-box { position: relative; margin: 8px auto 4px; max-width: 380px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.code-box > summary { cursor: pointer; padding: 7px 12px; font: 600 13px var(--font-mono); color: var(--muted); list-style: none; }
+.code-box > summary::-webkit-details-marker { display: none; }
+.code-box > summary::before { content: "▸ "; }
+.code-box[open] > summary::before { content: "▾ "; }
+.code-box pre { margin: 0; padding: 8px 12px 12px; border-top: 1px solid var(--line); overflow-x: auto; font: 12px/1.45 var(--font-mono); color: var(--ink); tab-size: 4; }
+.code-box code { display: block; font: inherit; }
+.code-copy { position: absolute; top: 4px; right: 6px; display: none; padding: 3px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); font: 12px var(--font-mono); cursor: pointer; }
+.code-box[open] > .code-copy { display: block; }
+.fb .code-box { max-width: 300px; }
 
 /* progress backup, in the course sheet */
 .lang-box { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }

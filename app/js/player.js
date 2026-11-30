@@ -162,7 +162,7 @@
     if (it.kind === "learn") {
       inner.appendChild(el("div", "q-label new", s.newIdea + (c.lectures && it.lect ? " · " + escapeHtml(lectLabel(it.lect)) : "")));
       inner.appendChild(el("h2", "q-title", escapeHtml(it.title)));
-      inner.appendChild(el("div", "learn-text", it.html + figs(it.figQ)));
+      inner.appendChild(el("div", "learn-text", it.html + figs(it.figQ) + C.codeBox(it.code, s)));
       var ga = c.lectures && it.first ? guideAnchor(it.lect) : null;
       if (ga && guideSection(ga)) {
         var gb = el("button", "guide-btn", '<span class="gb-k">' + escapeHtml(s.fromGuide) + '</span><span class="gb-t">' + escapeHtml(guideSection(ga).title) + "</span><span aria-hidden=\"true\">→</span>");
@@ -627,7 +627,7 @@
     fb.innerHTML = "<strong>" + (ok ? s.praise[Math.floor(Math.random() * s.praise.length)] : giveUp ? s.solution : s.notQuite) + "</strong>" +
       (ok || !answerHtml ? "" : (it.kind === "order" ? "<p>" + s.answer + "</p>" + answerHtml : "<p>" + s.answer + " " + answerHtml + "</p>")) +
       (it.explain ? "<p>" + it.explain + "</p>" : "") +
-      figs(it.figA) +
+      figs(it.figA) + C.codeBox(it.code, s) +
       (ok || S.feed ? "" : '<p class="muted">' + (S.out ? s.lastLife : s.again) + "</p>") +
       reportLink(it);
     fb.hidden = false;

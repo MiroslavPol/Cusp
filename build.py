@@ -120,17 +120,29 @@ def check_course(d, probs):
         else: seen[i] = at.rsplit(":", 1)[1]
     def end_question():
         if q: check_question(q, probs)
+    fence = None          # where the open ``` code block started
+    in_item = False       # inside a learn card or a question (code blocks may go there)
     for n, line in enumerate(read(lp).split("\n"), 1):
         at = f"{rel(lp)}:{n}"
+        if fence:
+            if re.match(r"^```\s*$", line): fence = None
+            elif re.match(r"^(#{2,3} |\?!? |> |@@? |~ |[-+!*=] )", line):
+                probs.add(at, "a code line can't start like a lessons.txt line (\"## \", \"? \", \"> \", \"@ \", \"+ \" …); indent it or reword it")
+            continue
+        if line.startswith("```"):
+            if not re.match(r"^```[\w+-]*\s*$", line): probs.add(at, "a code block starts with ``` and a language, e.g. ```python")
+            elif not in_item: probs.add(at, "a code block belongs to a learn card or a question; put it after its text")
+            fence = at
+            continue
         if line.startswith("## "):
             end_question(); q = None
-            unit, lesson = True, False
+            unit, lesson, in_item = True, False, False
             note_id(head_id(line[3:]), at)
             check_lectures([p.strip() for p in line[3:].split("|")][1:], at)
         elif line.startswith("### "):
             end_question(); q = None
             if not unit: probs.add(at, 'lesson before the first unit ("## Unit title")')
-            lesson = True
+            lesson, in_item = True, False
             must = []
             note_id(head_id(line[4:]), at)
             check_lectures([p.strip() for p in line[4:].split("|")][1:], at)
@@ -138,6 +150,7 @@ def check_course(d, probs):
             probs.add(at, 'headers are "## Unit title" and "### Lesson title" (with a space)')
         elif line.startswith("> ") or line.startswith("? ") or line.startswith("?! "):
             end_question(); q = None
+            in_item = lesson
             if not lesson: probs.add(at, 'item before the first lesson ("### Lesson title")')
             if line.startswith("?! "):
                 must.append(at)
@@ -164,6 +177,7 @@ def check_course(d, probs):
                 q["hint"] = True
             elif line.strip() and not re.match(r"^(@@?|!|=) ", line): q["text"] = True
     end_question()
+    if fence: probs.add(fence, "this ``` code block is never closed; end it with a line ```")
     if missing:
         more = f" (and {len(missing) - 3} more)" if len(missing) > 3 else ""
         probs.add(", ".join(missing[:3]) + more, f"no id yet; run  python tools/assign_ids.py {cid}")

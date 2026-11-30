@@ -230,7 +230,7 @@
     card.appendChild(head(e, s.fNew));
     var cap = el("div", "post-cap");
     cap.appendChild(el("h3", "post-title", esc(it.title)));
-    cap.appendChild(el("div", "post-body learn-text", it.html + C.figs(it.figQ)));
+    cap.appendChild(el("div", "post-body learn-text", it.html + C.figs(it.figQ) + C.codeBox(it.code, s)));
     card.appendChild(cap);
     card.appendChild(actions(e, e.c.lectures ? C.guideAnchor(it.lect, e.c) : null).node);
     return card;
@@ -267,7 +267,7 @@
       var f = el("div", "fq-fb " + (ok ? "good" : "bad"),
         "<strong>" + esc(ok ? s.fRight : s.fWrong) + "</strong>" +
         (!ok && answerHtml ? " <span>" + esc(s.fAnswerIs) + " " + answerHtml + "</span>" : "") +
-        (q.explain ? "<p>" + q.explain + "</p>" : "") + C.figs(q.figA));
+        (q.explain ? "<p>" + q.explain + "</p>" : "") + C.figs(q.figA) + C.codeBox(q.code, s));
       cap.appendChild(f);
       C.typeset(f); C.drawFigs(f);
       if (first) { C.record(q.key, ok); first = false; done(ok); }
