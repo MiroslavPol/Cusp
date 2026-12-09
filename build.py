@@ -52,6 +52,40 @@ def head_id(rest):
 
 
 # ----------------------------------------------------------------- course checks
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def check_news(news, at, keys, probs):
+    """ "What's new" on Home: a list of {"date": "YYYY-MM-DD", <keys>: "…"} (app/news.json: "cs" and "en";
+    course.json "news": "text", in the course's language)."""
+    if news is None:
+        return
+    if not isinstance(news, list):
+        probs.add(at, '"news" must be a list of {"date": "YYYY-MM-DD", ' + ", ".join(f'"{k}": "…"' for k in keys) + "}"); return
+    for k, n in enumerate(news, 1):
+        where = f"{at} (news, item {k})"
+        if not isinstance(n, dict) or not DATE.match(str(n.get("date", ""))):
+            probs.add(where, 'needs a "date" written as YYYY-MM-DD'); continue
+        extra = set(n) - {"date", *keys}
+        if extra:
+            probs.add(where, "unknown field " + ", ".join(f'"{x}"' for x in sorted(extra)) + "; use " + ", ".join(f'"{x}"' for x in keys))
+        for key in keys:
+            if not isinstance(n.get(key), str) or not n[key].strip():
+                probs.add(where, f'"{key}" is required (one or two sentences on what changed)')
+
+
+def read_app_news(probs):
+    p = APP / "news.json"
+    if not p.exists():
+        return []
+    try:
+        news = json.loads(read(p))
+    except json.JSONDecodeError as e:
+        probs.add(f"app/news.json:{e.lineno}", f"invalid JSON: {e.msg}"); return []
+    check_news(news, "app/news.json", ("cs", "en"), probs)
+    return news
+
+
 def check_course(d, probs):
     """Light checks that catch the usual slips (typos in headers, unknown generators, missing ids, bad JSON)."""
     cid = d.name
@@ -97,6 +131,7 @@ def check_course(d, probs):
                     probs.add(at, 'an unpaired "*": the italic part goes between two asterisks')
                 if "Dostupné z:" in cite and not re.search(r"Dostupné z: https?://\S+", cite):
                     probs.add(at, '"Dostupné z:" must be followed by a link starting with https:// or http://')
+    check_news(meta.get("news"), rel(meta_p), ("text",), probs)
     n_lect = len(meta.get("lectures") or [])
     def check_lectures(parts, at):
         """P# labels must point to an existing lecture date (only for courses with "lectures")."""
@@ -257,6 +292,7 @@ def build():
         meta = check_course(d, probs)
         if meta is not None:
             courses.append((d, meta))
+    news = read_app_news(probs)
     if probs:
         print("Build stopped. Fix these first:\n  " + "\n  ".join(probs))
         sys.exit(1)
@@ -281,11 +317,13 @@ def build():
     put("/* @CSS", read(APP / "vendor" / "fonts" / "fonts.css") + "\n".join(read(APP / "css" / n) for n in CSS))
     put("<!-- @HTML", "\n".join(read(APP / "html" / n) for n in HTML))
     put("<!-- @JS", "\n".join("<script>\n" + j + "</script>" for j in js))
-    return s, courses, registry
+    return s, courses, registry, news
 
 
-def registry_tag(registry):
-    return '<script type="application/json" id="courses">' + as_script_json(registry) + "</script>"
+def registry_tag(registry, news):
+    """The course registry, and with it the app's own news (a course's news is in its course.json)."""
+    return ('<script type="application/json" id="courses">' + as_script_json(registry) + "</script>\n"
+            '<script type="application/json" id="news">' + as_script_json(news) + "</script>")
 
 
 def copy_assets(courses, dest):
@@ -303,8 +341,8 @@ def copy_assets(courses, dest):
 
 
 def main():
-    page, courses, registry = build()
-    reg = registry_tag(registry)
+    page, courses, registry, news = build()
+    reg = registry_tag(registry, news)
     head_marker = "<!-- @HEAD"
     datas = {d.name: course_data(d) for d, _ in courses}
 
@@ -332,7 +370,7 @@ def main():
         text = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
         (P / "data" / f"{cid}.json").write_text(text, encoding="utf-8")
         data_url[cid] = f"data/{cid}.json?v=" + hashlib.sha256(text.encode()).hexdigest()[:10]
-    reg = registry_tag([dict(r, data=data_url[r["id"]]) for r in registry])
+    reg = registry_tag([dict(r, data=data_url[r["id"]]) for r in registry], news)
     shutil.copytree(APP / "vendor" / "katex", P / "katex")
     shutil.copytree(APP / "pwa" / "icons", P / "icons")
     CDN = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/"

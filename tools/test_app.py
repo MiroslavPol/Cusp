@@ -290,8 +290,12 @@ def test_site(b, url, cs):
     pg.wait_for_timeout(200)
     check("dragging moves the map", pg.evaluate("document.querySelector('.sp-world').style.transform") != t0)
     check("dragging over a node does not select it", pg.inner_text(".hud-card .fc-t") == card0)
+    check("every lesson is open: one is on turn, the rest not played yet",
+          pg.locator("#path .node.current").count() == 1 and pg.locator("#path .node.locked:not([data-id$=':soon'])").count() == 0
+          and pg.locator("#path .node.open").count() > 0)
     pg.locator("#path .node").nth(1).click(); pg.wait_for_timeout(700)
-    check("tapping a locked node shows its card without a start button", pg.locator(".hud-card .fc-go").count() == 0)
+    check("tapping a later lesson shows its card with a start button", pg.locator(".hud-card .fc-go").count() == 1)
+    check("the singularity (final test) is open from the start", pg.locator(".bh.is-open").count() == 1)
 
     # play the first lesson correctly
     pg.click('.hud-btn[data-t="here"]'); pg.wait_for_timeout(800)
@@ -629,6 +633,16 @@ def test_home(b, url, cs):
     check("the language choice is remembered", pg.text_content("#homeTagline") == en["tagline"] and pg.evaluate("document.documentElement.lang") == "en")
     pg.click(".h-change"); pg.wait_for_timeout(200); pg.locator(".lang-opt[lang=cs]").click(); pg.wait_for_timeout(300)
     check("and back to Czech", pg.text_content("#homeTagline") == pg.evaluate("CUSP.STR.cs.tagline"))
+    # "What's new": the newest day's entries, marked new until the student has seen them
+    news = json.loads((ROOT / "app" / "news.json").read_text(encoding="utf-8"))
+    if news:
+        latest = max(n["date"] for n in news)
+        check("Home shows the latest news", pg.locator(".h-news > .h-news-list li").count() >= sum(n["date"] == latest for n in news))
+        check("news already seen is not marked new", pg.locator(".h-news.fresh").count() == 0)
+        pg.evaluate("localStorage.setItem('cusp.news', '2000-01-01')"); pg.reload(); pg.wait_for_timeout(1500)
+        check("news not seen yet is marked new", pg.locator(".h-news.fresh .h-new").count() == 1)
+        pg.reload(); pg.wait_for_timeout(1500)
+        check("and only until it has been seen", pg.locator(".h-news.fresh").count() == 0 and pg.locator(".h-news").count() == 1)
     check("no errors in the page", not errors, "; ".join(errors[:3]))
     pg.close()
 

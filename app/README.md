@@ -5,6 +5,8 @@ Shared by every course. A change here affects all courses, so it needs the maint
 
 ```
 shell.html          page skeleton; build.py fills in the markers @HEAD @CSS @HTML @COURSES @JS
+news.json           "Novinky" on Home: changes to the app itself, [{"date": "YYYY-MM-DD", "cs": "…", "en": "…"}],
+                    newest first (a course's own news is "news" in its course.json)
 css/
   base.css          theme tokens (light + dark), page column, buttons, math
   learn.css         header, course picker, lesson player, keypad, guide reader, figures

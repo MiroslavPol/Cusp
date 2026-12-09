@@ -34,14 +34,21 @@
 
   function allNodes(c) { var out = []; c.units.forEach(function (u) { out = out.concat(u.nodes); }); return out; }
   function nodeTitle(n) { return n.checkpoint ? L().checkpoint : n.title.replace(/^Bonus:\s*/, ""); }
+  // Every stop is open, in any order. Its status only says where the student stands: "done", "open" (not finished
+  // yet) or "current", the one on turn: the first unfinished core stop after the furthest one finished, so the map
+  // follows a student who skips ahead; once everything after it is done, the first unfinished stop before it.
   function nodeStatuses(c) {
-    var st = {}, coreOk = true, currentSet = false, admin = C.isAdmin();
-    allNodes(c).forEach(function (n) {
-      if (P.done[n.id]) { st[n.id] = "done"; return; }
-      if (n.bonus) { st[n.id] = (coreOk || admin) ? "open" : "locked"; return; }
-      if (coreOk && !currentSet) { st[n.id] = "current"; currentSet = true; coreOk = false; return; }
-      coreOk = false; st[n.id] = admin ? "open" : "locked";
+    var nodes = allNodes(c), st = {}, last = -1;
+    nodes.forEach(function (n, i) {
+      st[n.id] = P.done[n.id] ? "done" : "open";
+      if (P.done[n.id] && !n.bonus) last = i;
     });
+    function firstOpen(from, to) {
+      for (var i = from; i < to; i++) if (!nodes[i].bonus && !P.done[nodes[i].id]) return nodes[i];
+      return null;
+    }
+    var cur = firstOpen(last + 1, nodes.length) || firstOpen(0, last + 1);
+    if (cur) st[cur.id] = "current";
     return st;
   }
   function unitKicker(c, u, ui) { return c.lectures && u.lect ? u.lect : fmt(C.stringsFor(c).unitN, { n: ui + 1 }); }
@@ -113,19 +120,19 @@
         items.push({
           id: n.id, n: n, unit: u, status: status, color: color, checkpoint: !!n.checkpoint, bonus: !!n.bonus, tick: tick,
           icon: n.checkpoint ? '<span class="qed">∎</span>' : n.icon ? window.CUSP_PATH.icon(n.icon) : n.bonus ? ICON_SPARK : ICON_STAR,
-          badge: (status === "done" ? '<span class="nbadge ok">' + ICON_CHECK + "</span>" : status === "locked" ? '<span class="nbadge">' + ICON_LOCK + "</span>" : "") +
+          badge: (status === "done" ? '<span class="nbadge ok">' + ICON_CHECK + "</span>" : "") +
             (fresh ? '<span class="nbadge ndot" aria-hidden="true"></span>' : ""),
           unitTitle: k === 0 ? u.title : null, unitKicker: kicker, fresh: fresh,
           satLabel: fresh ? s.newQs + ": " + nodeTitle(n) + " · " + fmt(s.newQsBadge, { n: fresh }) : "",
-          aria: nodeTitle(n) + (status === "done" ? " ✓" : status === "locked" ? " 🔒" : "") + (fresh ? " · " + fmt(s.newQsBadge, { n: fresh }) : "")
+          aria: nodeTitle(n) + " · " + (status === "done" ? s.mapDone : status === "current" ? s.hNext : s.mapNotYet) + (fresh ? " · " + fmt(s.newQsBadge, { n: fresh }) : "")
         });
       });
     });
     items.forEach(function (it) { byId[it.id] = it; });
 
-    // Everything converges to the singularity: a final test over the whole course.
+    // Everything converges to the singularity: a final test over the whole course, open like every lesson.
     var left = core.length - doneCount, fid = C.finalId(c);
-    var fstat = P.done[fid] ? "done" : (left === 0 || C.isAdmin()) ? "open" : "locked";
+    var fstat = P.done[fid] ? "done" : "open";
     var cur = items.filter(function (it) { return it.status === "current"; })[0];
 
     function goBtn(label, fn) { var b = el("button", "fc-go", escapeHtml(label)); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -136,9 +143,9 @@
         box.classList.add("fc-sing");
         box.appendChild(el("div", "fc-k", escapeHtml(s.singK)));
         txt.appendChild(el("div", "fc-t", escapeHtml(P.done[fid] ? s.singDoneTitle : s.singTitle)));
-        txt.appendChild(el("div", "fc-s", escapeHtml(fstat === "locked" ? fmt(s.singLocked, { n: left }) : fstat === "done" ? s.singDone : fmt(s.singSub, { n: C.FINAL_Q }))));
+        txt.appendChild(el("div", "fc-s", escapeHtml(fstat === "done" ? s.singDone : fmt(s.singSub, { n: C.FINAL_Q }) + (left ? " " + fmt(s.singLeft, { n: left }) : ""))));
         foot.appendChild(txt);
-        if (fstat !== "locked") foot.appendChild(goBtn(fstat === "done" ? s.mapAgain : s.start, function () { C.startSession({ final: true }); }));
+        foot.appendChild(goBtn(fstat === "done" ? s.mapAgain : s.start, function () { C.startSession({ final: true }); }));
         box.appendChild(foot);
         return box;
       }
@@ -162,10 +169,11 @@
       box.appendChild(el("div", "fc-k", escapeHtml(it.unit.title + " · " + lect)));
       txt.appendChild(el("div", "fc-t", (it.bonus ? '<span class="bonus-k">' + escapeHtml(s.bonus) + "</span> " : "") + escapeHtml(it.soon ? s.soonUnit : nodeTitle(it.n))));
       if (it.soon) txt.appendChild(el("div", "fc-s", escapeHtml(s.soonText)));
-      else if (it.status === "locked") txt.appendChild(el("div", "fc-s", escapeHtml(s.locked)));
       else if (it.status === "done") txt.appendChild(el("div", "fc-s ok", "✓ " + escapeHtml(s.mapDone)));
+      else if (it.status === "current") txt.appendChild(el("div", "fc-s turn", escapeHtml(s.hNext)));
+      else txt.appendChild(el("div", "fc-s", escapeHtml(s.mapNotYet)));
       foot.appendChild(txt);
-      if (!it.soon && it.status !== "locked") foot.appendChild(goBtn(it.status === "done" ? s.mapAgain : s.start, function () { C.startSession({ node: it.n }); }));
+      if (!it.soon) foot.appendChild(goBtn(it.status === "done" ? s.mapAgain : s.start, function () { C.startSession({ node: it.n }); }));
       box.appendChild(foot);
       return box;
     }

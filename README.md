@@ -40,7 +40,7 @@ courses): it plays every lesson at phone width (375 px, `--width` to change), an
 right and wrong, and lists what is cut off, judged wrongly or not typeset, with screenshots in
 `playthrough/`. Run it after adding many questions or changing how things are displayed.
 
-**Admin mode:** tap the XP pill (top right) 7 times within 3 s. Every lesson unlocks, draft courses
+**Admin mode:** tap the XP pill (top right) 7 times within 3 s. Draft courses
 appear, and you get a "Vynulovat postup" (reset progress) button.
 
 ## How the repository is organised
@@ -75,8 +75,11 @@ from its `course.json`. The file formats are in [courses/README.md](courses/READ
 The app opens on **Home** (the first tab; `#learn` and `#feed` in the address open those tabs
 directly). At the top are the cusp from the app icon, the name and the tagline *studentský
 open-source projekt* ("an open-source student project"). Below it is the next lesson of the current course,
-which starts with one tap, then today's review, streak, XP and finished lessons, and a three-line
-"how it works" (Learn, Feed, review). A new student sees the explanation and the first lesson first.
+which starts with one tap, then today's review, **Novinky** (what's new), streak, XP and finished lessons,
+and a three-line "how it works" (Learn, Feed, review). A new student sees the explanation and the first
+lesson first. *Novinky* shows every entry of the newest date from `app/news.json` (changes to the app,
+in Czech and English) and from `news` in each course's course.json, marked *Nové* until the student
+has seen it; older entries roll out below.
 Everything is in `app/js/home.js`, `app/html/home.html` and `app/css/home.css`; the texts (`home`,
 `tagline`, `h…`) are in `app/js/strings.js`.
 
@@ -107,8 +110,11 @@ often.
 ## Learn path and spaced repetition
 
 The Learn tab is a map. Each course is a spiral that starts on the outer rim and winds into a
-black hole, the **singularity**: a final test of 12 questions from every unit, which unlocks when
-all core lessons are done. Drag to move, pinch or use the wheel or the ± buttons to zoom, ⌖ flies
+black hole, the **singularity**: a final test of 12 questions from every unit. Every stop is open
+from the start, in any order. Finished ones light up with a tick, the ones not played yet are dark
+with a ring in the unit's colour, and the one on turn pulses: the first unfinished lesson after the
+furthest one finished, so the map follows a student who skips ahead (`nodeStatuses` in
+`app/js/map.js`). Drag to move, pinch or use the wheel or the ± buttons to zoom, ⌖ flies
 to your next lesson and ◎ shows the whole spiral. Tap a stop to see what it is; its card has the
 Start button. Unit names run along the outside of their arc and lecture numbers (P1, P2 …) along
 the inside. The spiral sits on a coordinate grid that is flat far away and twisted around the
@@ -133,8 +139,8 @@ the path.
 
 All progress lives in the browser's `localStorage` under `cusp.*` keys: `cusp.learn` (progress,
 XP, spaced repetition), `cusp.course`, `cusp.lang` (the interface language, if chosen), `cusp.admin`,
-`cusp.f.liked`, `cusp.f.saved`, `cusp.f.introHidden` (the feed's intro was closed) and `cusp.bk`
-(when the last backup was made). The interface follows the course's language (all courses are Czech
+`cusp.f.liked`, `cusp.f.saved`, `cusp.f.introHidden` (the feed's intro was closed), `cusp.bk`
+(when the last backup was made) and `cusp.news` (the newest *Novinky* date seen on Home). The interface follows the course's language (all courses are Czech
 now) unless the student picks another in the course menu under *Jazyk rozhraní*. It belongs to one browser and origin, so localhost and the
 published app keep separate progress. If the app is open twice (two tabs, or the installed app and
 the browser), each save first takes in what the other one saved, so neither overwrites the other.
