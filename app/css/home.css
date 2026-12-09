@@ -51,6 +51,23 @@ body[data-view="home"] { background: #05080f; }      /* no light edge when a pho
 .h-link { display: inline-flex; align-items: center; gap: 4px; background: none; border: none; padding: 6px 2px; color: var(--def); cursor: pointer; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .h-link svg { width: 16px; height: 16px; }
 
+/* "What's new": the latest update, earlier ones roll out */
+.h-news { --u: var(--app); display: flex; flex-direction: column; gap: 8px; }
+.h-news.fresh { border-color: color-mix(in srgb, var(--u) 55%, var(--line)); box-shadow: 0 0 22px -8px var(--u); }
+.h-new { background: var(--u); color: var(--on-accent); border-radius: 999px; padding: 2px 9px; font-weight: 600; letter-spacing: 0.08em; }
+.h-news-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.h-news-list li { padding-left: 14px; position: relative; }
+.h-news-list li:not(.h-news-day)::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--u); }
+.h-who { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--u); margin-right: 2px; }
+.h-news-day { padding-left: 0 !important; margin-top: 4px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.h-news-more summary {
+  display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; padding: 4px 0;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.h-news-more summary::-webkit-details-marker { display: none; }
+.h-news-more[open] .h-about-chev { transform: rotate(90deg); }
+.h-news-more .h-news-list { margin-top: 4px; color: var(--muted); }
+
 .h-tiles { margin-top: 0; }
 .h-tiles .tile { background: color-mix(in srgb, var(--card) 88%, transparent); border-width: 1px; text-align: center; }
 

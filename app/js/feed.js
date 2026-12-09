@@ -69,10 +69,9 @@
       var now = C.currentLecture(c);
       return function (lect) { var n = C.lectNums(lect)[0] || 0; return n && n <= now && n > now - RECENT_LECTURES; };
     }
-    var reached = {}, next = true;
-    c.units.forEach(function (u) { u.lessons.forEach(function (l) {
-      if (C.P.done[l.id]) reached[l.id] = true; else if (next && !l.bonus) { reached[l.id] = true; next = false; }
-    }); });
+    var reached = {}, next = C.courseState(c).next;        // the lesson on turn (map.js)
+    if (next && next.lesson) reached[next.lesson.id] = true;
+    c.units.forEach(function (u) { u.lessons.forEach(function (l) { if (C.P.done[l.id]) reached[l.id] = true; }); });
     return function (lect, lesson) { return !!(lesson && reached[lesson.id]); };
   }
 

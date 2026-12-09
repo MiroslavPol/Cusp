@@ -1,0 +1,22 @@
+[
+  {
+    "date": "2026-12-09",
+    "cs": "Všechny lekce jsou odemčené, takže na mapě můžete začít kteroukoli. Hotové lekce svítí a mají fajfku, neprobrané jsou tmavé s barevným okrajem a lekce, která je na řadě, pulzuje. Závěrečný test můžete spustit kdykoli.",
+    "en": "Every lesson is open, so you can start any of them on the map. Finished lessons light up with a tick, the ones not played yet are dark with a coloured ring, and the one next in line pulses. You can take the final test any time."
+  },
+  {
+    "date": "2026-12-09",
+    "cs": "Na úvodní stránce přibyly Novinky: co se v aplikaci a v kurzech naposledy změnilo.",
+    "en": "What's new, here on Home: the latest changes to the app and its courses."
+  },
+  {
+    "date": "2026-11-30",
+    "cs": "Nový kurz v angličtině: Nonlinear Dynamics, Bifurcations and Chaos, se 118 lekcemi. Vyberete ho v nabídce kurzů.",
+    "en": "A new course: Nonlinear Dynamics, Bifurcations and Chaos, with 118 lessons. Pick it in the course menu."
+  },
+  {
+    "date": "2026-11-29",
+    "cs": "Mnoho otázek má nápovědu, kterou dostanete dřív, než se ukáže řešení. Tlačítko „Už umím“ se nabízí až po správné odpovědi.",
+    "en": "Many questions now have a hint, which you get before the solution is shown. “I know this” is offered after a right answer."
+  }
+]

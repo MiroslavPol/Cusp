@@ -49,6 +49,10 @@ usually 2 to 4) that every student must meet. See *Which questions a lesson asks
 ask the course owner where it is, and never commit it. Cite it in the course's `sources` in course.json
 (with a link where it can be read online); the app lists them on Home.
 
+**Announcing a change:** when students will notice what you added (new lessons, many new questions, a
+fixed mistake), add one entry to `news` in the course's course.json, dated today; Home shows the newest ones
+under *Novinky*. Changes to the app itself go in `app/news.json` (Czech and English).
+
 Follow the writing rules in `courses/README.md` (*Writing for a phone*, *Notation*): a formula longer
 than about half a line goes in `$$…$$`, points are `[1, 2]`, decimals take a comma (`0{,}5`), and an
 explanation ends with the result. The right sides of `? match` and the options are shuffled, so never
