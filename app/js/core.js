@@ -460,7 +460,7 @@
   function finalId(c) { return c.id + ":final"; }
 
   // ---------------------------------------------------------------- progress (kept in this browser)
-  // Keys: cusp.learn (P below), cusp.course, cusp.admin, cusp.f.liked, cusp.f.saved, cusp.bk.
+  // Keys: cusp.learn (P below), cusp.course, cusp.admin, cusp.still, cusp.f.liked, cusp.f.saved, cusp.bk.
   // The app used to be called Lemma and stored the same things under lemma.*: move them over once.
   (function () {
     try {
@@ -555,6 +555,13 @@
   function L() { return stringsFor(course()); }
   function lang() { return STR[uiLang] ? uiLang : (course() && STR[course().lang] ? course().lang : "en"); }
   function setLang(l) { if (!STR[l]) return; uiLang = l; setRaw("cusp.lang", l); emit("lang", l); }
+  // A still map (cusp.still, set in the course menu): nothing on the Learn map moves. For older phones, where the
+  // map's animations keep the processor busy all the time; <html class="still-map"> switches them off (path.css).
+  var still = getRaw("cusp.still") === "1";
+  function applyStill() { document.documentElement.classList.toggle("still-map", still); }
+  function stillMap() { return still; }
+  function setStillMap(on) { still = !!on; setRaw("cusp.still", still ? "1" : "0"); applyStill(); }
+  applyStill();
 
   function dayStr(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function today() { return dayStr(new Date()); }
@@ -688,6 +695,7 @@
     courseById: courseById, load: load, loadAll: loadAll, finalId: finalId, newId: newId, parseCourse: parseCourse,
     save: save, isAdmin: isAdmin, setAdmin: setAdmin, visibleCourses: visibleCourses, courses: visibleCourses,
     course: course, setCourse: setCourse, L: L, strings: L, stringsFor: stringsFor, lang: lang, setLang: setLang,
+    stillMap: stillMap, setStillMap: setStillMap,
     today: today, yesterday: yesterday, liveStreak: liveStreak, bumpStreak: bumpStreak,
     dayNum: dayNum, srsRecord: srsRecord, record: record, dueKeys: dueKeys, unseen: unseen, FRESH_MIN: FRESH_MIN,
     lectNums: lectNums, lectDate: lectDate, lectLabel: lectLabel, currentLecture: currentLecture, guideAnchor: guideAnchor, guideUrl: guideUrl,

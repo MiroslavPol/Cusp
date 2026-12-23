@@ -201,6 +201,7 @@
       list.appendChild(b);
     });
     list.appendChild(langBox(s));
+    list.appendChild(stillBox(s));
     list.appendChild(backupBox(s));
     $("courseSheet").hidden = false;
   }
@@ -220,6 +221,24 @@
     });
     box.appendChild(row);
     box.appendChild(el("p", "lang-note", escapeHtml(s.langNote)));
+    return box;
+  }
+  // the map's animations: on (as designed) or off, a still map for older phones (C.setStillMap, path.css)
+  function stillBox(s) {
+    var box = el("div", "lang-box still-box");
+    box.appendChild(el("span", "lang-k", escapeHtml(s.stillK)));
+    var row = el("div", "lang-row");
+    [[false, s.stillOn], [true, s.stillOff]].forEach(function (o) {
+      var b = el("button", "chip still-opt", escapeHtml(o[1])); b.type = "button";
+      b.setAttribute("aria-pressed", String(C.stillMap() === o[0]));
+      b.addEventListener("click", function () {
+        C.setStillMap(o[0]);
+        Array.prototype.forEach.call(row.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    box.appendChild(el("p", "lang-note", escapeHtml(s.stillNote)));
     return box;
   }
 
@@ -289,6 +308,17 @@
 
   $("courseBtn").addEventListener("click", openSheet);
   $("courseSheet").addEventListener("click", function (e) { if (e.target === $("courseSheet")) closeSheet(); });
+  // While a lesson, the guide or the course menu covers the map, its animations pause (<html class="map-covered">,
+  // path.css): underneath they would still be redrawn every frame and slow every lesson down on an older phone.
+  (function () {
+    var covers = ["lesson", "guide", "courseSheet"].map($).filter(Boolean);
+    function update() { document.documentElement.classList.toggle("map-covered", covers.some(function (n) { return !n.hidden; })); }
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(update);
+      covers.forEach(function (n) { mo.observe(n, { attributes: true, attributeFilter: ["hidden"] }); });
+    }
+    update();
+  })();
   (function () {      // admin mode: tap the XP pill 7 times within 3 s
     var taps = [], pill = $("xpN").parentNode;
     pill.addEventListener("click", function () {

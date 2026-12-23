@@ -661,6 +661,31 @@ def test_home(b, url, cs):
     check("the language choice is remembered", pg.text_content("#homeTagline") == en["tagline"] and pg.evaluate("document.documentElement.lang") == "en")
     pg.click(".h-change"); pg.wait_for_timeout(200); pg.locator(".lang-opt[lang=cs]").click(); pg.wait_for_timeout(300)
     check("and back to Czech", pg.text_content("#homeTagline") == pg.evaluate("CUSP.STR.cs.tagline"))
+    # the map's animations: off in the course menu (for an older phone) and remembered; on, they pause while a
+    # lesson or the course menu covers the map
+    disk = "() => { var d = document.querySelector('.space .s-disk'), s = d && getComputedStyle(d); return s ? [s.animationName, s.animationPlayState] : null; }"
+    covered = "document.documentElement.classList.contains('map-covered')"
+    pg.locator(".still-opt").nth(1).click(); pg.wait_for_timeout(200)
+    pg.click("#courseSheet", position={"x": 200, "y": 20}); pg.wait_for_timeout(300)
+    pg.click('.tab[data-view="learn"]'); pg.wait_for_timeout(1200)
+    check("the map's animations can be turned off", (pg.evaluate(disk) or [""])[0] == "none" and pg.evaluate("localStorage.getItem('cusp.still')") == "1")
+    pg.reload(); pg.wait_for_timeout(1500)
+    check("a still map is remembered", (pg.evaluate(disk) or [""])[0] == "none")
+    pg.click("#courseBtn"); pg.wait_for_timeout(200)
+    check("the course menu shows the map's animations as off", pg.locator(".still-opt[aria-pressed=true]").count() == 1
+          and pg.locator(".still-opt").nth(1).get_attribute("aria-pressed") == "true")
+    pg.locator(".still-opt").nth(0).click(); pg.wait_for_timeout(200)
+    check("while the course menu is open the map's animations pause", pg.evaluate(covered) and (pg.evaluate(disk) or ["", ""])[1] == "paused")
+    pg.click("#courseSheet", position={"x": 200, "y": 20}); pg.wait_for_timeout(300)
+    d = pg.evaluate(disk) or ["none", ""]
+    check("turned on again, the map moves once nothing covers it", not pg.evaluate(covered) and d[0] != "none" and d[1] == "running", str(d))
+    pg.evaluate("document.querySelector('#path .node.current').click()"); pg.wait_for_timeout(500)
+    pg.evaluate("document.querySelector('.hud-card .fc-go').click()"); pg.wait_for_timeout(500)
+    check("during a lesson the map's animations pause", not pg.locator("#lesson").is_hidden() and pg.evaluate(covered)
+          and (pg.evaluate(disk) or ["", ""])[1] == "paused")
+    pg.click("#lessonClose"); pg.wait_for_timeout(400)
+    check("and run again after it", pg.locator("#lesson").is_hidden() and not pg.evaluate(covered))
+    pg.click('.tab[data-view="home"]'); pg.wait_for_timeout(300)
     # "What's new": the newest day's entries, marked new until the student has seen them
     news = json.loads((ROOT / "app" / "news.json").read_text(encoding="utf-8"))
     if news:
