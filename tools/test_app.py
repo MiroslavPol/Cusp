@@ -468,6 +468,34 @@ def test_site(b, url, cs):
                 c(['$x=y$', '$\\Rightarrow$', '$x\\le y$']) !== c(['$x\\le y$', '$\\Rightarrow$', '$x=y$']),
                 c(['A', 'a', 'B', 'nebo', 'C']) !== c(['B', 'a', 'A', 'nebo', 'C'])]; }""")
     check("build: the parts joined by 'a' may come in either order, an implication may not be turned round", all(r), str(r))
+    # ? build: "B ≥ A" counts as "A ≤ B" (and "B = A" as "A = B"), but not "B ≤ A", "A ≥ B", or a quantifier moved inside
+    r = pg.evaluate(r"""() => { var c = CUSP.canonBuild;
+        return [c(['A', '$\\le$', 'B']) === c(['B', '$\\ge$', 'A']),
+                c(['A', '$\\le$', 'B']) !== c(['B', '$\\le$', 'A']),
+                c(['A', '$\\le$', 'B']) !== c(['A', '$\\ge$', 'B']),
+                c(['$x$', '$&lt;$', '$y$']) === c(['$y$', '$&gt;$', '$x$']),
+                c(['P', '$&lt;$', 'Q', '$\\le$', 'R']) === c(['R', '$\\ge$', 'Q', '$&gt;$', 'P']),
+                c(['P', '$&lt;$', 'Q', '$\\le$', 'R']) !== c(['R', '$\\ge$', 'Q', '$&lt;$', 'P']),
+                c(['I', '$=$', 'L', 'J']) === c(['L', 'J', '$=$', 'I']),
+                c(['I', '$=$', 'L', 'J']) !== c(['J', 'L', '$=$', 'I']),
+                c(['$\\forall x$', 'A', '$\\le$', 'B']) === c(['$\\forall x$', 'B', '$\\ge$', 'A']),
+                c(['$\\forall x$', 'A', '$\\le$', 'B']) !== c(['B', '$\\ge$', '$\\forall x$', 'A']),
+                c(['A', '$\\le$', 'B', 'a', 'C']) === c(['C', 'a', 'B', '$\\ge$', 'A']),
+                c(['A', '$\\le$', 'B', '$\\Rightarrow$', 'C']) !== c(['C', '$\\Rightarrow$', 'B', '$\\ge$', 'A'])]; }""")
+    check("build: the two sides of a comparison tile may be swapped with the sign turned round", all(r), str(r))
+    if pg.evaluate("!!CUSP.courseById('calc1') && !!CUSP.courseById('calc1').byKey && !!CUSP.courseById('calc1').byKey['calc1:q:pzaru']"):
+        pg.evaluate("() => CUSP.startSession({ items: [CUSP.courseById('calc1').byKey['calc1:q:pzaru']], feed: true })"); pg.wait_for_timeout(300)
+        pg.evaluate(r"""() => { var want = ['$\\lambda f(x_1)+(1-\\lambda)f(x_2)$', '$\\ge$', '$f(\\lambda x_1+(1-\\lambda)x_2)$'];
+            want.forEach(function (h) { var t = Array.from(document.querySelectorAll('#lessonBody .tiles-bank .tile:not(.used)')).filter(function (b) { return b._opt.html === h; })[0]; t.click(); }); }""")
+        pg.click("#primary"); pg.wait_for_timeout(250)
+        check("build: convexity is accepted written as 'λf(x₁)+(1−λ)f(x₂) ≥ f(λx₁+(1−λ)x₂)' (#95)", pg.locator("#lessonFoot[data-state=good]").count() == 1)
+        pg.click("#primary"); pg.wait_for_timeout(150)
+        pg.evaluate("() => CUSP.startSession({ items: [CUSP.courseById('calc1').byKey['calc1:q:pzaru']], feed: true })"); pg.wait_for_timeout(300)
+        pg.evaluate(r"""() => { var want = ['$\\lambda f(x_1)+(1-\\lambda)f(x_2)$', '$\\le$', '$f(\\lambda x_1+(1-\\lambda)x_2)$'];
+            want.forEach(function (h) { var t = Array.from(document.querySelectorAll('#lessonBody .tiles-bank .tile:not(.used)')).filter(function (b) { return b._opt.html === h; })[0]; t.click(); }); }""")
+        pg.click("#primary"); pg.wait_for_timeout(250)
+        check("build: the concave inequality is still wrong for convexity", pg.locator("#lessonFoot[data-state=bad]").count() == 1)
+        pg.click("#lessonClose"); pg.wait_for_timeout(200)
     if pg.evaluate("!!CUSP.courseById('calc1') && !!CUSP.courseById('calc1').byKey && !!CUSP.courseById('calc1').byKey['calc1:q:vj3bg']"):
         pg.evaluate("() => CUSP.startSession({ items: [CUSP.courseById('calc1').byKey['calc1:q:vj3bg']], feed: true })"); pg.wait_for_timeout(300)
         pg.evaluate(r"""() => { var want = ['$y\\le x$', 'a', '$x\\le y$', '$\\Rightarrow$', '$x=y$'];

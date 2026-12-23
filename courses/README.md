@@ -128,6 +128,11 @@ got a partner; wrong items then show what belongs there. Give every graph the sa
 when the shape is the point, so the window doesn't give the answer away. At least two pairs; the
 build checks that each `+` line has exactly one ` :: ` and that decoys have none.
 
+**? build** also accepts the same statement put together in another order: the parts joined by
+`a`/`nebo` in any order, the two sides of ⇔ swapped, and the two sides of a comparison swapped with its
+sign turned round (`B` `$\ge$` `A` for `A` `$\le$` `B`, `B` `$=$` `A` for `A` `$=$` `B`). The last one works only when
+the sign is a tile of its own; a `∀`/`∃` tile in front stays in front. The sides of ⇒ are never swapped.
+
 Typed numbers accept fractions, decimal commas, π, e, √, ln, ∞, powers (`e^2`, `e²`, `2^-3`) and
 ½-style fractions. Numbers must match exactly, except for rounding: a decimal with at least 2
 places is accepted when it is the answer rounded to that many places (`3.14` for `π`, but not

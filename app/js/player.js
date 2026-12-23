@@ -340,19 +340,37 @@
   }
 
   // ? build: a statement may be assembled with its "and"/"or" parts in any order ("y ≤ x a x ≤ y ⇒ x = y" is the same
-  // definition), and the two sides of "⇔" may be swapped. canonBuild writes a tile sequence in one fixed order:
-  // the clauses between implication arrows (or commas) stay in place, the parts inside a clause are sorted.
+  // definition), the two sides of "⇔" may be swapped, and so may the two sides of a comparison written as its own tile
+  // ("B ≥ A" for "A ≤ B", "B = A" for "A = B"). canonBuild writes a tile sequence in one fixed order: the clauses
+  // between implication arrows (or commas) stay in place, the parts inside a clause are sorted, and a comparison is
+  // read in whichever direction gives the smaller text.
   var B_AND = /^(a|and|\$\\(land|wedge)\$|∧)$/, B_OR = /^(nebo|or|\$\\(lor|vee)\$|∨)$/;
   var B_SPLIT = /^(\$\\(Rightarrow|Leftarrow|Leftrightarrow|iff|implies|impliedby)\$|⇒|⇐|⇔|,)$/, B_IFF = /Leftrightarrow|iff|⇔/;
+  var B_QUANT = /^(\$\\(forall|exists)|∀|∃)/;                         // "∀x" in front of a comparison is not one of its sides
+  var B_CMP = { "\\le": "≤", "\\leq": "≤", "\\leqslant": "≤", "≤": "≤", "\\ge": "≥", "\\geq": "≥", "\\geqslant": "≥", "≥": "≥",
+    "<": "<", "&lt;": "<", "\\lt": "<", ">": ">", "&gt;": ">", "\\gt": ">", "=": "=", "\\ne": "≠", "\\neq": "≠", "≠": "≠" };
+  var B_FLIP = { "≤": "≥", "≥": "≤", "<": ">", ">": "<", "=": "=", "≠": "≠" };
+  function cmpTile(k) { var m = /^\$\s*(.*?)\s*\$$/.exec(k); return B_CMP[m ? m[1] : k] || null; }
+  function partCanon(toks) {                                             // one part: "A ≤ B", "∀x A ≤ B", "A < B ≤ C" …
+    if (!toks.some(cmpTile)) return toks.join(" ");
+    var i = 0;
+    while (i < toks.length && B_QUANT.test(toks[i])) i++;
+    var segs = [[]], ops = [];
+    toks.slice(i).forEach(function (k) { var c = cmpTile(k); if (c) { ops.push(c); segs.push([]); } else segs[segs.length - 1].push(k); });
+    if (segs.some(function (s) { return !s.length; })) return toks.join(" ");   // a comparison without both sides: keep it
+    function show(segs, ops) { return segs.map(function (s, j) { return (j ? ops[j - 1] + " " : "") + s.join(" "); }).join(" "); }
+    var fwd = show(segs, ops), back = show(segs.slice().reverse(), ops.slice().reverse().map(function (c) { return B_FLIP[c]; }));
+    return (i ? toks.slice(0, i).join(" ") + " ¦ " : "") + (back < fwd ? back : fwd);
+  }
   function canonBuild(tiles) {
     var out = [], clause = [];
     function clauseCanon() {
-      var conns = clause.filter(function (k) { return B_AND.test(k) || B_OR.test(k); });
+      var conns = [], parts = [], cur = [];
+      clause.forEach(function (k) { if (B_AND.test(k) || B_OR.test(k)) { conns.push(k); parts.push(partCanon(cur)); cur = []; } else cur.push(k); });
+      parts.push(partCanon(cur));
       var mixed = conns.some(function (k) { return B_AND.test(k) !== B_AND.test(conns[0]); });
-      if (!conns.length || mixed) return clause.join(" ");              // "A a B nebo C": order matters, keep it
-      var parts = [], cur = [];
-      clause.forEach(function (k) { if (B_AND.test(k) || B_OR.test(k)) { parts.push(cur.join(" ")); cur = []; } else cur.push(k); });
-      parts.push(cur.join(" "));
+      if (!conns.length || mixed)                                         // "A a B nebo C": order matters, keep it
+        return parts.map(function (p, j) { return (j ? conns[j - 1] + " " : "") + p; }).join(" ");
       return parts.sort().join(" " + conns[0] + " ");
     }
     tiles.map(function (h) { return String(h).trim(); }).forEach(function (k) {
