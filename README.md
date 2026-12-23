@@ -138,7 +138,9 @@ the path.
 ## Storage
 
 All progress lives in the browser's `localStorage` under `cusp.*` keys: `cusp.learn` (progress,
-XP, spaced repetition), `cusp.course`, `cusp.lang` (the interface language, if chosen), `cusp.admin`,
+XP, spaced repetition), `cusp.course`, `cusp.lang` (the interface language, if chosen), `cusp.still`
+(`1`: the student turned the map's animations off in the course menu under *Animace mapy*, for an older
+phone; they also pause by themselves while a lesson, the guide or the course menu covers the map), `cusp.admin`,
 `cusp.f.liked`, `cusp.f.saved`, `cusp.f.introHidden` (the feed's intro was closed), `cusp.bk`
 (when the last backup was made) and `cusp.news` (the newest *Novinky* date seen on Home). The interface follows the course's language (all courses are Czech
 now) unless the student picks another in the course menu under *Jazyk rozhraní*. It belongs to one browser and origin, so localhost and the

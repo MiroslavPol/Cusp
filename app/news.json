@@ -1,6 +1,11 @@
 [
   {
     "date": "2026-12-23",
+    "cs": "Seká se vám aplikace na starším telefonu? V nabídce kurzů (tlačítko s názvem kurzu nad mapou) můžete vypnout animace mapy. Během lekce se mapa navíc zastaví sama, takže lekce běží plynuleji.",
+    "en": "Does the app stutter on an older phone? In the course menu (the button with the course name above the map) you can turn the map's animations off. The map also stops by itself during a lesson, so lessons run more smoothly."
+  },
+  {
+    "date": "2026-12-23",
     "cs": "Při sestavování zápisu z dlaždic se uzná i nerovnost zapsaná obráceně: $B\\ge A$ místo $A\\le B$ (a stejně $B=A$ místo $A=B$).",
     "en": "When you build a statement from tiles, an inequality written the other way round counts too: $B\\ge A$ for $A\\le B$ (and $B=A$ for $A=B$)."
   },

@@ -199,6 +199,11 @@
   @keyframes cstar { 50% { opacity: 0.55; } }
   @keyframes cdue { 50% { filter: drop-shadow(0 0 6px rgba(255, 200, 110, 0.95)) drop-shadow(0 0 18px rgba(255, 170, 60, 0.5)); } }
 }
+/* Most of these animations are redrawn by the processor every frame (dashes moving under a blur, a growing shadow),
+   which on an older phone keeps it busy all the time. They pause while a lesson, the guide or the course menu
+   covers the map, and stay off with a still map, chosen in the course menu (map.js, core.js). */
+.map-covered .space *, .map-covered .space *::before, .map-covered .space *::after { animation-play-state: paused !important; }
+.still-map .space *, .still-map .space *::before, .still-map .space *::after { animation: none !important; }
 
 /* the backup constellation, out in the sky next to the spiral (path.js) */
 .sp-const { position: absolute; transform: translate(-50%, -50%); }
