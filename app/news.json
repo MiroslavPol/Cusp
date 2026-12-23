@@ -1,5 +1,10 @@
 [
   {
+    "date": "2026-12-23",
+    "cs": "Při sestavování zápisu z dlaždic se uzná i nerovnost zapsaná obráceně: $B\\ge A$ místo $A\\le B$ (a stejně $B=A$ místo $A=B$).",
+    "en": "When you build a statement from tiles, an inequality written the other way round counts too: $B\\ge A$ for $A\\le B$ (and $B=A$ for $A=B$)."
+  },
+  {
     "date": "2026-12-09",
     "cs": "Všechny lekce jsou odemčené, takže na mapě můžete začít kteroukoli. Hotové lekce svítí a mají fajfku, neprobrané jsou tmavé s barevným okrajem a lekce, která je na řadě, pulzuje. Závěrečný test můžete spustit kdykoli.",
     "en": "Every lesson is open, so you can start any of them on the map. Finished lessons light up with a tick, the ones not played yet are dark with a coloured ring, and the one next in line pulses. You can take the final test any time."
